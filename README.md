@@ -13,10 +13,11 @@ C456 系列技能库。安装与更新统一使用 **[Vercel `npx skills`](https
 | 写信号/产品对比/渠道文章 | [c456-write](c456-write/SKILL.md) — 内容写作方法论 |
 | 发布上线、净稿、回填元数据、SEO 分发 | [c456-publish](c456-publish/SKILL.md) — 净稿发布与发布后分发 |
 | 转为公众号 HTML 排版发布 | [c456-wechat-publish](c456-wechat-publish/SKILL.md) — 生成可粘贴的公众号 HTML |
-| [c456-video](c456-video/SKILL.md) | **内容生产** — 讲解型短视频：教学主线、固定机位、3:4 画幅，HyperFrames 渲染 MP4 |
-| [c456-wechat-layout](c456-wechat-layout/SKILL.md) | **内容生产** — 公众号图文排版：标题层级、重点分级、深色模式与按段落配图 |
-| [c456-wechat-cover](c456-wechat-cover/SKILL.md) | **内容生产** — 公众号封面：2.35:1，风格库 presets/ 保持栏目视觉统一 |
-| [c456-gif](c456-gif/SKILL.md) | **内容生产** — GIF 动图：视频转 GIF（≤300 帧）或手写 SVG 小动图 |
+| 公众号图文排版、深色模式、按段落配图 | [c456-wechat-layout](c456-wechat-layout/SKILL.md) — 标题层级、重点分级与配图规则 |
+| 出公众号 2.35:1 封面、统一栏目风格 | [c456-wechat-cover](c456-wechat-cover/SKILL.md) — 风格库 presets/ 保持栏目视觉统一 |
+| 做讲解型短视频 | [c456-video](c456-video/SKILL.md) — 教学主线、固定机位、3:4 画幅，HyperFrames 渲染 MP4 |
+| 做 GIF 动图 | [c456-gif](c456-gif/SKILL.md) — 视频转 GIF（≤300 帧）或手写 SVG 小动图 |
+| 客户采访、生成定制采集策略 | [c456-client-interview](c456-client-interview/SKILL.md) → [c456-strategy-creator](c456-strategy-creator/SKILL.md) — 画像 → 定时采集 |
 | 把 llm-wiki 内容发布到 C456 或拉回本地 | [c456-llm-wiki](c456-llm-wiki/SKILL.md) — wiki 与 c456.com 双向同步 |
 | intake、assets、搜索、截图、CDP、API 操作 | [c456-cli](c456-cli/SKILL.md) — C456 CLI 命令操作 |
 
@@ -52,9 +53,15 @@ C456 系列技能库。安装与更新统一使用 **[Vercel `npx skills`](https
 | [c456-sync](c456-sync/SKILL.md) | **数据同步** — 对外正文规范与自检、配图策略（截图 vs 概念图） |
 | [c456-write](c456-write/SKILL.md) | **数据同步** — 内容写作方法论：信号、产品对比、工具/渠道介绍与每日策展 |
 | [c456-curation-philosophy](c456-curation-philosophy/SKILL.md) | **资讯策展** — 四轨筛选、选稿标准与每日简报管线 |
+| [c456-client-interview](c456-client-interview/SKILL.md) | **资讯策展** — 采访客户：结构化提问了解产品、受众、目标与边界，产出客户画像 JSON |
+| [c456-strategy-creator](c456-strategy-creator/SKILL.md) | **资讯策展** — 按客户画像设计关键词、渠道与筛选规则，生成专属定时策展技能 |
 | [c456-llm-wiki](c456-llm-wiki/SKILL.md) | **数据同步** — wiki 与 c456.com 发布、引用型镜像、版本绑定与拉回 |
 | [c456-publish](c456-publish/SKILL.md) | **数据发布** — 净稿发布、元数据回填与发布后 SEO 分发 |
 | [c456-wechat-publish](c456-wechat-publish/SKILL.md) | **公众号发布** — 把 C456 内容转成可粘贴的公众号 inline-style HTML |
+| [c456-wechat-layout](c456-wechat-layout/SKILL.md) | **内容生产** — 公众号图文排版：标题层级、重点分级、深色模式与按段落配图 |
+| [c456-wechat-cover](c456-wechat-cover/SKILL.md) | **内容生产** — 公众号封面：2.35:1，风格库 presets/ 保持栏目视觉统一 |
+| [c456-video](c456-video/SKILL.md) | **内容生产** — 讲解型短视频：教学主线、固定机位、3:4 画幅，HyperFrames 渲染 MP4 |
+| [c456-gif](c456-gif/SKILL.md) | **内容生产** — GIF 动图：视频转 GIF（≤300 帧）或手写 SVG 小动图 |
 | [c456-rails-startup](c456-rails-startup/SKILL.md) | Rails 全栈脚手架 — Rails + Inertia + React + shadcn/ui + Tailwind v4 |
 | [c456-skills-repo](c456-skills-repo/SKILL.md) | 技能仓库维护 — README 分类、submodule、registry 登记与 Logo |
 

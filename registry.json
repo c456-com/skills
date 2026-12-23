@@ -344,6 +344,32 @@
         "animation"
       ],
       "version": "1.1.1"
+    },
+    {
+      "name": "c456-client-interview",
+      "description": "客户采访：通过结构化提问了解新客户的产品、受众、目标与能力边界，产出客户画像 JSON；当用户要采访客户或为定制策略准备画像时使用，生成策略用 c456-strategy-creator。",
+      "tags": [
+        "c456",
+        "interview",
+        "client",
+        "onboarding",
+        "profile",
+        "journalist"
+      ],
+      "version": "1.1.1"
+    },
+    {
+      "name": "c456-strategy-creator",
+      "description": "定制采集策略：根据客户画像设计关键词、渠道、筛选规则与来源优先级，生成专属定时策展技能；当用户要为客户配置自动采集策略时使用（采访用 c456-client-interview）。",
+      "tags": [
+        "c456",
+        "strategy",
+        "generator",
+        "curation",
+        "cron",
+        "automation"
+      ],
+      "version": "1.1.1"
     }
   ]
 }
