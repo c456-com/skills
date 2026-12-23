@@ -22,18 +22,18 @@ RubyLLM.configure do |config|
 end
 ```
 
-c456-aio 环境变量映射：
+生产实践环境变量映射：
 
 | ENV | 作用 |
 |-----|------|
-| `AIO_LLM_API_KEY` / `OPENAI_API_KEY` | API key |
-| `AIO_LLM_BASE_URL` | 网关 base |
-| `AIO_LLM_MODEL` | 默认模型 |
-| `AIO_LLM_TIMEOUT` | 超时秒 |
-| `AIO_LLM_STUB` | `1` 强制 stub / `0` 强制真实 |
-| `AIO_LLM_RETRIES` | 瞬态错误重试 |
-| `AIO_LLM_MAX_TOKENS` | max_tokens |
-| `AIO_LLM_DISABLE_THINKING` | 部分网关 thinking 开关 |
+| `APP_LLM_API_KEY` / `OPENAI_API_KEY` | API key |
+| `APP_LLM_BASE_URL` | 网关 base |
+| `APP_LLM_MODEL` | 默认模型 |
+| `APP_LLM_TIMEOUT` | 超时秒 |
+| `APP_LLM_STUB` | `1` 强制 stub / `0` 强制真实 |
+| `APP_LLM_RETRIES` | 瞬态错误重试 |
+| `APP_LLM_MAX_TOKENS` | max_tokens |
+| `APP_LLM_DISABLE_THINKING` | 部分网关 thinking 开关 |
 
 ## 多租户 / 单次覆盖 — RubyLLM.context
 
@@ -69,7 +69,7 @@ chat.with_thinking(effort: :medium)  # 视 provider
 # Chunk#thinking 在 streaming 中可见
 ```
 
-OpenCode Go 等需 `thinking: { type: "disabled" }` — 见 c456-aio `provider_params`。
+OpenCode Go 等需 `thinking: { type: "disabled" }` — 见生产实践参考 `provider_params`。
 
 ## Async（Fiber 并发）
 

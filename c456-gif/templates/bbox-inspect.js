@@ -1,7 +1,15 @@
-const { chromium } = require('/Users/xiaohui/.local/lib/node_modules/@askjo/camofox-browser/node_modules/playwright-core');
+function loadChromium() {
+  const tries = [process.env.PLAYWRIGHT_MODULE, 'playwright-core', 'playwright'].filter(Boolean);
+  for (const m of tries) {
+    try { return require(m).chromium; } catch (_) { /* try next */ }
+  }
+  console.error('缺少 playwright-core：请先运行 npm i playwright-core（或 playwright），或用 PLAYWRIGHT_MODULE 指定模块路径');
+  process.exit(1);
+}
+const chromium = loadChromium();
 const path = require('path');
 const [, , htmlFile, ...ts] = process.argv;
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const IDS = ['chef','hat','counter','pan','knife','board','book','tag0','tag1','tag2','tag3','final'];
 (async () => {
   const b = await chromium.launch({ executablePath: CHROME, headless: true });

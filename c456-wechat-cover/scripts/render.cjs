@@ -57,7 +57,7 @@ let fontCss = '';
 const notoCssPath = path.join(SKILL, 'assets/fonts/noto.css');
 if (fs.existsSync(notoCssPath)) {
   fontCss = fs.readFileSync(notoCssPath, 'utf8')
-    .replace(/url\(\.\/files\//g, 'url(' + path.join(SKILL, 'assets/fonts') + '/')
+    .replace(/url\(\.\/files\//g, 'url(../assets/fonts/')
     .replace(/'Noto Sans SC Variable'/g, "'Noto Sans SC'");
 } else {
   console.error(
@@ -88,7 +88,7 @@ const repl = {
   __SUB__: data.sub || '',
   __BRAND__: data.brand || '策思路 C456 · c456.com',
   __DOTS_VAR__: decor.dots_color ? `--dots-color: ${decor.dots_color};` : '',
-  __ART__: data.art ? 'file://' + path.join(SKILL, data.art) : '',
+  __ART__: data.art ? path.relative(path.join(SKILL, 'templates'), path.join(SKILL, data.art)).split(path.sep).join('/') : '',
 };
 for (const [k, v] of Object.entries(repl)) html = html.split(k).join(v);
 

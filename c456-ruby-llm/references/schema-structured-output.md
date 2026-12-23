@@ -47,7 +47,7 @@ schema = {
 RubyLLM.chat.with_schema(schema).ask("Generate a person")
 ```
 
-## 场景 C：chat_json 过渡模式（c456-aio）
+## 场景 C：chat_json 过渡模式（生产实践参考）
 
 在全面迁移 `with_schema` 前，`LlmClient#chat_json` 用 OpenAI 兼容：
 

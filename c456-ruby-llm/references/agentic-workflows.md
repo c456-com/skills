@@ -25,7 +25,7 @@ class ResearchWriterWorkflow
 end
 ```
 
-c456-aio 对应：`BrandOnboardingWorkflow`（线索 → 检索 → 抽取 → 问句候选）。
+参考应用对应：`BrandOnboardingWorkflow`（线索 → 检索 → 抽取 → 问句候选）。
 
 ## Routing
 
@@ -42,7 +42,7 @@ class ModelRouterWorkflow
 end
 ```
 
-c456-aio 对应：`WorkspaceEnrichRouter`（Later）。
+参考应用对应：`WorkspaceEnrichRouter`（Later）。
 
 ## Parallel（Async gem）
 
@@ -96,7 +96,7 @@ class EvaluatorOptimizerWorkflow
 end
 ```
 
-c456-aio 对应：`MonitorPromptRefineWorkflow`（可选）。
+参考应用对应：`MonitorPromptRefineWorkflow`（可选）。
 
 ## RAG 作为 Workflow 一步
 
@@ -124,7 +124,7 @@ class SupportAgent < RubyLLM::Agent
 end
 ```
 
-## c456-aio Agent 清单（参考）
+## 参考应用 Agent 清单
 
 | 单元 | 类型 |
 |------|------|

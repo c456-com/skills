@@ -1,12 +1,12 @@
 ---
 name: c456-rails-startup
-description: "Rails startup / Rails + Inertia + React：当用户要从零创建 Rails 全栈应用、安装 Ruby/asdf、集成 Inertia.js、React、TypeScript、Vite、shadcn/ui、Tailwind CSS v4 或验证 hello-world 时触发；用于脚手架和环境搭建。"
-version: 1.0.1
+description: "Rails 全栈脚手架：从零搭建 Rails + Inertia + React + shadcn/ui + Tailwind v4 并验证 hello-world；当用户要新建 Rails 全栈项目时使用。"
+version: 1.1.1
 ---
 
 # Rails + Inertia + React + shadcn 从零搭建
 
-从零到运行 hello-world 应用的分步指南。
+从零到运行 hello-world 的分步指南。每步细节与完整配置见 `references/`。
 
 ## 检查清单
 
@@ -21,357 +21,75 @@ version: 1.0.1
 - [ ] 7. Hello world 页面
 ```
 
----
+## 步骤总览
 
-## 0. 环境搭建
+### 0. 环境搭建
 
-### 0.1 系统包（Ubuntu/Debian）
+系统包、asdf、Ruby 4.0.5、Node 20+/22、foreman/overmind 的安装命令与 `.tool-versions` 见 `references/environment-setup.md` §0。
 
-```bash
-sudo apt update
-sudo apt install -y git curl build-essential libssl-dev libreadline-dev \
-  zlib1g-dev libyaml-dev libffi-dev libgdbm-dev libncurses5-dev
-```
-
-### 0.2 安装 asdf
+### 1. 创建项目目录
 
 ```bash
-git clone https://github.com/asdf-vm/asdf.git ~/.asdf --branch v0.14.1
-# bash: echo '. "$HOME/.asdf/asdf.sh"' >> ~/.bashrc
-# zsh:
-echo '. "$HOME/.asdf/asdf.sh"' >> ~/.zshrc
-echo '. "$HOME/.asdf/completions/asdf.bash"' >> ~/.zshrc
-source ~/.zshrc
+mkdir -p ~/projects/my-rails-app && cd ~/projects/my-rails-app && git init
 ```
 
-### 0.3 通过 asdf 安装 Ruby
+### 2. 初始化 Rails
 
 ```bash
-asdf plugin add ruby https://github.com/asdf-vm/asdf-ruby.git
-asdf install ruby 4.0.5
-asdf global ruby 4.0.5
-
-ruby -v
-gem install rails bundler
-rails -v
-```
-
-项目 `.tool-versions`：
-
-```text
-ruby 4.0.5
-```
-
-### 0.4 Node.js（Vite 和 shadcn 需要）
-
-使用 Node 20 或更新版本：
-
-```bash
-# 方式 A：asdf
-asdf plugin add nodejs https://github.com/asdf-vm/asdf-nodejs.git
-asdf install nodejs 22.14.0
-asdf local nodejs 22.14.0
-
-# 方式 B：系统 Node 或 nvm
-node -v && npm -v
-```
-
-### 0.5 bin/dev 所需的进程管理器
-
-`bin/dev` 需要 **foreman**、**overmind** 或 **hivemind**：
-
-```bash
-gem install foreman
-# macOS: brew install overmind
-```
-
----
-
-## 1. 创建项目目录
-
-```bash
-mkdir -p ~/projects/my-rails-app
-cd ~/projects/my-rails-app
-git init
-```
-
----
-
-## 2. 初始化 Rails
-
-在空目录（或只有 README / `.git` 的目录）中运行：
-
-```bash
-cd ~/projects/my-rails-app
-
-rails new . \
-  --database=sqlite3 \
-  --css=tailwind \
-  --skip-jbuilder \
-  --name=MyRailsApp
-
+rails new . --database=sqlite3 --css=tailwind --skip-jbuilder --name=MyRailsApp
 bundle install
 ```
 
-| 参数 | 用途 |
-|------|------|
-| `--database=sqlite3` | 简单的本地开发默认值 |
-| `--css=tailwind` | Rails Tailwind 入口（Inertia 后续接管前端 CSS） |
-| `.` | 在当前目录初始化 |
+**不要**在此手动安装 Inertia——交给下一步官方生成器。参数说明见 `references/inertia-vite-setup.md` §2。
 
-**不要**在此手动安装 Inertia——使用下一步的官方生成器。
-
----
-
-## 3. 集成 Inertia + Vite + React + TypeScript + Tailwind
+### 3. 集成 Inertia + Vite + React + TypeScript + Tailwind
 
 ```bash
-bundle add inertia_rails
-bundle add vite_rails
-
+bundle add inertia_rails vite_rails
 bin/rails generate inertia:install \
-  --framework=react \
-  --typescript \
-  --vite \
-  --tailwind \
-  --no-interactive
+  --framework=react --typescript --vite --tailwind --no-interactive
 ```
 
-生成器将会：
+生成器产物、`application.html.erb` 布局片段、`InertiaController` 示例见 `references/inertia-vite-setup.md` §3。
 
-- 安装 `vite_rails`、`@inertiajs/react`、`@inertiajs/vite`、`react`、`@vitejs/plugin-react` 等。
-- 创建 `app/frontend/entrypoints/inertia.tsx`
-- 配置 `Procfile.dev`（`web` + `vite`）
-- 添加 `config/initializers/inertia_rails.rb`
-- 提供 `inertia_example` 演示页面
+### 4. 路径别名（shadcn 之前必须完成）
 
-确认 `app/views/layouts/application.html.erb` 包含：
+需要同时配置 `tsconfig.app.json`、`tsconfig.json` 和 `vite.config.ts` 三处 `@` 别名，完整配置见 `references/inertia-vite-setup.md` §4。
 
-```erb
-<%= vite_react_refresh_tag %>
-<%= vite_client_tag %>
-<%= vite_javascript_tag "inertia.tsx" %>
-<%= inertia_ssr_head %>
-```
-
-Inertia 页面的控制器继承 `InertiaController`：
-
-```ruby
-class PagesController < InertiaController
-  def home
-    render inertia: "Home", props: { message: "Hello, World!" }
-  end
-end
-```
-
----
-
-## 4. 路径别名（shadcn 之前必须完成）
-
-shadcn 需要**两个** tsconfig 条目。参见 [Inertia Rails Cookbook](https://inertia-rails.dev/cookbook/integrating-shadcn-ui)。
-
-**`tsconfig.app.json`**（Vite 构建）：
-
-```json
-{
-  "compilerOptions": {
-    "baseUrl": ".",
-    "paths": {
-      "@/*": ["./app/frontend/*"]
-    }
-  },
-  "include": ["app/frontend/**/*.ts", "app/frontend/**/*.tsx", "vite.config.ts"]
-}
-```
-
-**`tsconfig.json`**（shadcn CLI）：
-
-```json
-{
-  "compilerOptions": {
-    "baseUrl": "./app/frontend",
-    "paths": {
-      "@/*": ["./*"]
-    }
-  },
-  "references": [{ "path": "./tsconfig.app.json" }]
-}
-```
-
-**`vite.config.ts`**（运行时解析）：
-
-```typescript
-import path from "path"
-import react from "@vitejs/plugin-react"
-import inertia from "@inertiajs/vite"
-import tailwindcss from "@tailwindcss/vite"
-import { defineConfig } from "vite"
-import RubyPlugin from "vite-plugin-ruby"
-
-export default defineConfig({
-  plugins: [tailwindcss(), RubyPlugin(), inertia(), react()],
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./app/frontend"),
-    },
-  },
-})
-```
-
----
-
-## 5. 集成 shadcn/ui
-
-### 5.1 初始化
+### 5. 集成 shadcn/ui
 
 ```bash
-npx shadcn@latest init
-```
-
-建议选项：
-
-| 提示 | 选择 |
-|------|------|
-| 风格 | New York 或 base-nova |
-| 基础色 | neutral |
-| CSS 变量 | yes |
-| Tailwind CSS 文件 | `app/frontend/entrypoints/application.css` |
-
-成功标志：出现 `components.json`、`app/frontend/lib/utils.ts`，以及 `application.css` 中的 `@import "shadcn/tailwind.css"`。
-
-### 5.2 添加组件
-
-```bash
+npx shadcn@latest init       # 风格 New York/base-nova，基础色 neutral，CSS 变量 yes
 npx shadcn@latest add button card
 ```
 
-组件存放在 `app/frontend/components/ui/`。
+建议选项与成功标志见 `references/shadcn-verify-hello.md` §5。
 
----
-
-## 6. 启动并验证
-
-### 6.1 安装依赖
+### 6. 启动并验证
 
 ```bash
-bin/setup
-# 或手动：
-bundle install
-npm install
-bin/rails db:prepare
-```
-
-### 6.2 运行开发服务器
-
-```bash
+bin/setup      # 或 bundle install && npm install && bin/rails db:prepare
 bin/dev
 ```
 
-`Procfile.dev`：
+冒烟测试项（`/inertia-example`、控制台无致命错误、`/up` 200）与 HMR 主机名规则见 `references/shadcn-verify-hello.md` §6。
 
-```text
-vite: bin/vite dev
-web: bin/rails s
-```
+### 7. Hello world
 
-### 6.3 冒烟测试
+路由/控制器 + `app/frontend/pages/Home.tsx` 示例见 `references/shadcn-verify-hello.md` §7；目录结构与全部步骤速查见同文件 §8、§10。
 
-| # | 检查项 | 预期结果 |
-|---|--------|----------|
-| S1 | 打开 `http://localhost:3000/inertia-example` | Inertia 演示页面正常渲染 |
-| S2 | 浏览器控制台 | 无致命的 Vite / React 错误 |
-| S3 | `GET /up` | 200 |
+## 硬规则
 
-**localhost vs 127.0.0.1**：Vite HMR 需要一致的主机名。优先使用 `localhost`。可在 `config/routes.rb` 中将 `127.0.0.1` 重定向到 `localhost`。
+- **顺序约束**：§4 的 `@` 路径别名必须早于 shadcn init，否则 init 失败
+- **不要手动装 Inertia**，用 `bin/rails generate inertia:install`
+- **主机名一致**：Vite HMR 统一用 `localhost`，不要 `127.0.0.1`
+- **`bin/dev` 依赖进程管理器**：foreman / overmind / hivemind 至少装一个
+- 排障表见 `references/shadcn-verify-hello.md` §9
 
----
+## 参考文件
 
-## 7. Hello world
-
-**路由和控制器：**
-
-```ruby
-# config/routes.rb
-root "pages#home"
-
-# app/controllers/pages_controller.rb
-class PagesController < InertiaController
-  def home
-    render inertia: "Home", props: { message: "Hello, World!" }
-  end
-end
-```
-
-**Inertia 页面：**
-
-```tsx
-// app/frontend/pages/Home.tsx
-import { Button } from "@/components/ui/button"
-
-export default function Home({ message }: { message: string }) {
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-8">
-      <h1 className="text-3xl font-bold">{message}</h1>
-      <Button>Get started</Button>
-    </main>
-  )
-}
-```
-
-重启 `bin/dev`，打开 `http://localhost:3000/`——你应该能看到标题和带样式的按钮。
-
----
-
-## 8. 推荐的前端目录结构
-
-```text
-app/frontend/
-├── entrypoints/
-│   ├── application.css
-│   └── inertia.tsx
-├── pages/              # Inertia 页面
-├── components/
-│   └── ui/             # shadcn 组件
-├── layouts/
-└── lib/
-    └── utils.ts        # cn() 辅助函数
-```
-
----
-
-## 9. 故障排除
-
-| 症状 | 修复方法 |
-|------|----------|
-| `No Tailwind CSS configuration found` | 确保 `application.css` 中有 `@import 'tailwindcss'`（v4）或 shadcn init 已完成 |
-| `@/` 导入失败 | 检查 §4 中两个 tsconfig 和 `vite.config.ts` 的别名配置；重启 Vite |
-| 空白页面 | 检查布局中是否有 `vite_javascript_tag "inertia.tsx"` 和 `yield` |
-| HMR 失效 | 使用 `localhost`，不要用 `127.0.0.1` |
-| `foreman: command not found` | 执行 `gem install foreman` 或安装 overmind |
-| shadcn init 失败 | 先完成 §3（Inertia + Vite） |
-
----
-
-## 10. 快速参考（全部步骤）
-
-```bash
-mkdir -p ~/projects/my-app && cd ~/projects/my-app
-rails new . --database=sqlite3 --css=tailwind --skip-jbuilder
-bundle add inertia_rails vite_rails
-bin/rails generate inertia:install --framework=react --typescript --vite --tailwind --no-interactive
-# 配置 §4 路径别名 + vite.config.ts
-npx shadcn@latest init
-npx shadcn@latest add button
-bin/setup
-bin/dev
-```
-
----
-
-## 参考资料
-
-- [Inertia Rails · 服务端设置](https://inertia-rails.dev/guide/server-side-setup)
-- [Inertia Rails · 集成 shadcn/ui](https://inertia-rails.dev/cookbook/integrating-shadcn-ui)
-- [Inertia Rails Starter Kits](https://inertia-rails.dev/guide/starter-kits)
-- [shadcn/ui](https://ui.shadcn.com)
-- [Vite Ruby](https://vite-ruby.netlify.app/guide/rails)
+| 内容 | 文件 |
+|---|---|
+| 环境搭建（系统包 / asdf / Ruby / Node / 进程管理器） | `references/environment-setup.md` |
+| Rails 初始化 / Inertia 生成器 / 路径别名完整配置 | `references/inertia-vite-setup.md` |
+| shadcn / 启动验证 / Hello world / 目录结构 / 排障 / 速查 | `references/shadcn-verify-hello.md` |

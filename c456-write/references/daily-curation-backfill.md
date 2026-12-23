@@ -16,7 +16,7 @@ found character '`' that cannot start any token ... line 12, column 1: ```yaml)
 **正确做法**（锚点取最后一个 entry 的 `    wiki_pages: []` 后跟两个空行 + `---` 分隔线）：
 
 ```bash
-cd ~/read-and-writes/c456-wiki
+cd <wiki-repo>
 python3 << 'EOF'
 path = 'wiki/c456-meta.yml'
 with open(path) as f:
@@ -104,7 +104,7 @@ def extract(fn, maxlen=4000):
 ### 3.3 RSS feed 批量抓取 + 解析（blogwatcher 失败时）
 
 ```bash
-cd /Users/xiaohui/hermes-workspaces/c456-com/.tmp
+cd <workspace>/.tmp
 for u in "https://searchengineland.com/feed" "https://moz.com/blog/feed" \
          "https://tldr.tech/api/rss/ai" "https://simonwillison.net/atom/entries/" \
          "https://contentmarketinginstitute.com/feed/" "https://blog.hubspot.com/marketing/feed"; do

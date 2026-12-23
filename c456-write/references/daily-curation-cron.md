@@ -4,7 +4,7 @@
 
 Cron job `c456-daily-curation` (job_id: d2d568de4207)
 - 排期：每天 7:00 (0 7 * * *)
-- 技能：c456-voice-journalist, c456-write, c456-curation-philosophy
+- 技能：c456-write, c456-curation-philosophy（c456-voice-journalist 未安装、上游也无，不列入强制）
 - 工具集：terminal, file, web
 - 投递：all（通过 yuanbao gateway，但 WebSocket 竞态问题可能导致投递失败——产出始终存入 signal 草稿）
 - 版本：v7（2026-07-30，三轨并行版）

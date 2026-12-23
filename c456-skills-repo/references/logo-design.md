@@ -1,29 +1,44 @@
 # Logo Design Reference — c456-com/skills
 
-## Derived from
+> 从 SKILL.md 拆出的品牌视觉规范；仓库 Logo 文件放在仓库 `docs/` 目录下的 `logo.svg`（若尚未建立则按需创建），横向 banner 800×300，可用于 README 头部与社交预览（OG image 候选）。
 
-Brand style from [c456-com/hermes-docker](https://github.com/c456-com/hermes-docker):
-- Dark navy background (`#0a1628` → `#0f1f3a`)
-- Glowing cyan accent (`#22d3ee` → `#06b6d4`)
-- White bold text, gray thin subtitle
-- Subtle grid pattern overlay
+## 来源 / 参考风格
 
-## Icon Concept
+品牌风格参考 [c456-com/hermes-docker](https://github.com/c456-com/hermes-docker)：
 
-**Interlocking hexagons** — representing modules/nodes in a skill registry:
+- 深海军蓝背景（`#0a1628` → `#0f1f3a`）
+- 青蓝色高亮（cyan，`#22d3ee` → `#06b6d4`）
+- 白色粗体无衬线主文字，灰色细体或宽距副文字（`#94a3b8` 或 `#475569`）
+- 半透明网格线、发光效果、粒子光点装饰
+- 整体：圆角边框，科技感深色主题
 
-- Hex 1 (top-left, main): full opacity, thickest stroke → primary entry point
-- Hex 2 (right, overlapping): 0.9 opacity → adjacent/connected skill
-- Hex 3 (bottom-left): 0.7 opacity → underlying foundation/plugin
-- Connection dots between hex centers → data flow / dependency links
+## 图标概念
 
-Alternative concepts not used:
-- Puzzle pieces (too literal)
-- Stacked blocks (too generic)
-- Gear/cogs (engineering feel, not "marketplace")
+**六边形簇** — 代表技能注册表中的模块 / 节点：
 
-## File
+- Hex 1（左上，主体）：完全不透明、最粗描边 → 主入口
+- Hex 2（右侧，重叠）：0.9 不透明度 → 相邻 / 相连技能
+- Hex 3（左下）：0.7 不透明度 → 底层基础 / 插件
+- 六个中心之间的连接点 → 数据流 / 依赖链路
 
-`docs/logo.svg` in the repo root. Horizontal banner 800×300, suitable for:
-- GitHub README header
-- Social preview (OG image candidate)
+其他备选概念（未采用）：
+- 拼接块/拼图（太直白）
+- 堆叠方块（太普通）
+- 齿轮（工程师感，不像“市场”）
+
+## 品牌规范表
+
+| 属性 | 值 |
+|------|-----|
+| 背景色 | 深海军蓝 `#0a1628` ~ `#0f1f3a` |
+| 高亮色 | 青蓝色（cyan） `#22d3ee` ~ `#06b6d4` |
+| 主文字 | 白色，粗体无衬线 |
+| 副文字 | 灰色 `#94a3b8` 或 `#475569`，细体或宽距 |
+| 装饰 | 半透明网格线、发光效果、粒子光点 |
+| 整体 | 圆角边框，科技感深色主题 |
+
+## 图标隐喻建议
+
+- **六边形簇** — 模块化、互联、技能聚合
+- **拼接块/拼图** — 技能组件的组合
+- **节点网络** — 分布式的注册表/市场

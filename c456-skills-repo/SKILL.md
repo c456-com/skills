@@ -1,7 +1,7 @@
 ---
 name: c456-skills-repo
-description: Maintain the c456-com/skills 技能分发仓库 — README 分类、submodule 管理、registry 注册、Logo 品牌化
-version: 1.0.0
+description: "c456-com/skills 仓库维护：README 分类、submodule、registry 登记与 Logo 品牌化；当用户要维护这个技能仓库的结构或索引时使用（仅维护者）。"
+version: 1.1.1
 author: Hermes Agent
 license: MIT
 dependencies: []
@@ -13,7 +13,7 @@ metadata:
 
 # c456-skills-repo
 
-Maintain the [`c456-com/skills`](https://github.com/c456-com/skills) repository — the central skills distribution hub for C456. Covers README organization, third-party skills as submodules, registry.json, and branding assets.
+维护 [`c456-com/skills`](https://github.com/c456-com/skills) 仓库——C456 的中央技能分发中心。覆盖 README 组织、第三方技能 submodule、`registry.json` 与品牌资源。
 
 ## README 分类原则
 
@@ -21,8 +21,8 @@ Maintain the [`c456-com/skills`](https://github.com/c456-com/skills) repository 
 
 | 章节 | Emoji | 内容 |
 |------|-------|------|
-| **通用技能** | 🧰 | 非 C456 绑定的通用技能，可复用于任意项目（如 tmux-cursor-agent、book-extract、llm-wiki-domains 等，含 c456-software-dev-sop / c456-ai-summit 虽带前缀但实质通用） |
-| **C456 通用技能** | 🏢 | 与 C456 业务绑定的技能（如 c456-cli、c456-llm-wiki、c456-product-channel-article 等） |
+| **通用技能** | 🧰 | 非 C456 绑定的通用技能，可复用于任意项目（如 book-extract、llm-wiki-domains 等，含 c456-software-dev-sop 虽带前缀但实质通用） |
+| **C456 通用技能** | 🏢 | 与 C456 业务绑定的技能（如 c456-cli、c456-llm-wiki 等） |
 | **第三方技能（submodule）** | 📦 | 其他开源技能或技能包，通过 git submodule 引入 |
 
 每个章节用 markdown 表格展示：名称（可点链接到目录） | 说明 | 来源（仅第三方）
@@ -72,28 +72,7 @@ git submodule add <repo-url> submodules/pm-skills
 
 ## Logo / 品牌化
 
-### 存放位置
-
-`docs/logo.svg` — SVG 格式，可嵌入 README 或用作 GitHub social preview。
-
-### 品牌规范
-
-C456 系列仓库统一视觉风格（参考 hermes-docker）：
-
-| 属性 | 值 |
-|------|-----|
-| 背景色 | 深海军蓝 `#0a1628` ~ `#0f1f3a` |
-| 高亮色 | 青蓝色（cyan） `#22d3ee` ~ `#06b6d4` |
-| 主文字 | 白色，粗体无衬线 |
-| 副文字 | 灰色 `#94a3b8` 或 `#475569`，细体或宽距 |
-| 装饰 | 半透明网格线、发光效果、粒子光点 |
-| 整体 | 圆角边框，科技感深色主题 |
-
-### 图标隐喻建议
-
-- **六边形簇** — 模块化、互联、技能聚合
-- **拼接块/拼图** — 技能组件的组合
-- **节点网络** — 分布式的注册表/市场
+C456 系列仓库统一视觉风格；Logo 存放位置、配色与图标隐喻、品牌规范见 `references/logo-design.md`。
 
 ## Pitfalls
 

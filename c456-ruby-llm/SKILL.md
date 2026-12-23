@@ -1,36 +1,35 @@
 ---
 name: c456-ruby-llm
-description: "RubyLLM gem guide for Rails AI apps: chat, tool-calling, agents vs workflows, streaming/SSE, structured schema, multimodal attachments, acts_as_chat, embeddings, and test stubs. Use when building or refactoring LLM features in Ruby/Rails (incl. OpenAI-compatible gateways like OpenCode Go)."
-version: 1.0.0
+description: "RubyLLM 指南：在 Rails 应用中接入 ruby_llm，完成对话、工具调用、Agent/Workflow、流式输出、结构化输出与测试；当用户要用或改造 RubyLLM 功能时使用。"
+version: 1.1.1
 related_skills:
   - c456-rails-startup
-  - doc-driven-multi-agent
 ---
 
 # RubyLLM（c456-ruby-llm）
 
 > **场景驱动技能**：先判断「你要做什么」，再打开对应 reference。官方文档：[rubyllm.com](https://rubyllm.com/) · Gem：[crmne/ruby_llm](https://github.com/crmne/ruby_llm)（当前稳定版 **1.16.x**）
 
-本技能吸收 **c456-aio 生产实践**（多 Agent 架构、Tool 边界、流式 SSE、薄 façade 测试），但不修改 aio 业务代码。
+本技能吸收 **生产实践参考**（多 Agent 架构、Tool 边界、流式 SSE、薄 façade 测试）；仅作模式参考，不依赖特定私有仓库。
 
-## 何时触发
+## 何时触发（场景 → reference）
 
-| 用户意图 | 加载本技能 |
+| 用户意图 | 加载本技能 → 打开 reference |
 |---------|-----------|
-| Rails 项目接入 / 升级 `ruby_llm` | ✅ |
-| 单次问答、多轮 Chat、换模型/温度 | ✅ → [chat](references/chat.md) |
-| 让模型调用 Ruby 方法（function calling） | ✅ → [tools](references/tools.md) |
-| 定义可复用 Assistant（instructions + tools） | ✅ → [agents](references/agents.md) |
-| 多 Agent 编排（串行/路由/并行/评估循环） | ✅ → [agentic-workflows](references/agentic-workflows.md) |
-| 流式输出、SSE、Job 异步生成 | ✅ → [streaming-sse](references/streaming-sse.md) |
-| JSON Schema / 结构化输出 | ✅ → [schema](references/schema-structured-output.md) |
-| 图片/PDF/音频/视频附件 | ✅ → [multimodal](references/multimodal-attachments.md) |
-| `acts_as_chat` 持久化、Generator | ✅ → [rails](references/rails-integration.md) |
-| Embeddings / RAG 检索步骤 | ✅ → [embeddings-rag](references/embeddings-rag.md) |
-| 出图 / 转写 / 内容审核 | ✅ → [multimodal-apis](references/images-audio-moderation.md) |
-| 配置多 Provider、OpenAI 兼容网关 | ✅ → [configuration](references/models-configuration.md) |
-| 错误处理、重试、测试 stub | ✅ → [error-handling-testing](references/error-handling-testing.md) |
-| c456-aio 目录模式、LlmClient、边界原则 | ✅ → [c456-aio-patterns](references/c456-aio-patterns.md) |
+| Rails 项目接入 / 升级 `ruby_llm` | 本文件 + [rails-integration](references/rails-integration.md) |
+| 单次问答、多轮 Chat、换模型/温度 | [chat](references/chat.md) |
+| 让模型调用 Ruby 方法（function calling） | [tools](references/tools.md) |
+| 定义可复用 Assistant（instructions + tools） | [agents](references/agents.md) |
+| 多 Agent 编排（串行/路由/并行/评估循环） | [agentic-workflows](references/agentic-workflows.md) |
+| 流式输出、SSE、Job 异步生成 | [streaming-sse](references/streaming-sse.md) |
+| JSON Schema / 结构化输出 | [schema-structured-output](references/schema-structured-output.md) |
+| 图片/PDF/音频/视频附件 | [multimodal-attachments](references/multimodal-attachments.md) |
+| `acts_as_chat` 持久化、Generator | [rails-integration](references/rails-integration.md) |
+| Embeddings / RAG 检索步骤 | [embeddings-rag](references/embeddings-rag.md) |
+| 出图 / 转写 / 内容审核 | [images-audio-moderation](references/images-audio-moderation.md) |
+| 配置多 Provider、OpenAI 兼容网关 | [models-configuration](references/models-configuration.md) |
+| 错误处理、重试、测试 stub | [error-handling-testing](references/error-handling-testing.md) |
+| 生产实践参考：目录模式、LlmClient、边界原则 | [production-patterns](references/production-patterns.md) |
 
 ## 核心原则（Agent 必须遵守）
 
@@ -64,7 +63,7 @@ related_skills:
 
 - 默认 **stub**（test 环境或无 API key 的 development）。
 - 薄 façade（如 `Aio::LlmClient`）统一 `chat` / `chat_json` / `chat_stream`，测试只 stub façade。
-- 真实 HTTP 用 `AIO_LLM_STUB=0` + VCR 或 smoke，不进 CI 默认路径。
+- 真实 HTTP 用 `APP_LLM_STUB=0` + VCR 或 smoke，不进 CI 默认路径。
 
 ### 5. OpenAI 兼容网关
 
@@ -72,11 +71,11 @@ OpenCode Go 等网关常需：
 
 ```ruby
 config.openai_use_system_role = true
-config.openai_api_base = ENV["AIO_LLM_BASE_URL"]
+config.openai_api_base = ENV["APP_LLM_BASE_URL"]
 # provider: :openai, assume_model_exists: true
 ```
 
-慢模型 / 网关非流式超时 → **优先流式收全文**（见 c456-aio `LlmClient#chat_streamed`）。
+慢模型 / 网关非流式超时 → **优先流式收全文**（见生产实践参考 `LlmClient#chat_streamed`）。
 
 ## 场景索引（决策树）
 
@@ -120,24 +119,6 @@ bin/rails db:migrate
 bin/rails ruby_llm:load_models   # v1.13+
 ```
 
-## Reference 文档
-
-| 主题 | 文件 |
-|------|------|
-| Chat 多轮、系统提示、换模型 | [references/chat.md](references/chat.md) |
-| Tool 定义、params DSL、halt | [references/tools.md](references/tools.md) |
-| Agent 类、prompts、chat_model | [references/agents.md](references/agents.md) |
-| Workflow 模式、RAG 步骤 | [references/agentic-workflows.md](references/agentic-workflows.md) |
-| Streaming + SSE + Job 架构 | [references/streaming-sse.md](references/streaming-sse.md) |
-| Schema 结构化输出 | [references/schema-structured-output.md](references/schema-structured-output.md) |
-| 多模态附件 | [references/multimodal-attachments.md](references/multimodal-attachments.md) |
-| Rails acts_as_chat | [references/rails-integration.md](references/rails-integration.md) |
-| Embeddings / RAG | [references/embeddings-rag.md](references/embeddings-rag.md) |
-| paint / transcribe / moderate | [references/images-audio-moderation.md](references/images-audio-moderation.md) |
-| 配置、模型注册表、Async | [references/models-configuration.md](references/models-configuration.md) |
-| 错误、重试、测试 stub | [references/error-handling-testing.md](references/error-handling-testing.md) |
-| c456-aio 生产模式 | [references/c456-aio-patterns.md](references/c456-aio-patterns.md) |
-
 ## 安装本技能
 
 ```bash
@@ -146,11 +127,11 @@ npx skills add c456-com/skills --skill c456-ruby-llm -y
 
 ## 与薄技能 `ruby-llm` 的关系
 
-`~/.agents/skills/ruby-llm` 偏 API 参考罗列；**本技能**在 API 之上增加：
+`ruby-llm` 技能偏 API 参考罗列；**本技能**在 API 之上增加：
 
 - 场景决策树与 c456 边界原则
 - Rails + Job + SSE 生产架构
-- c456-aio 已验证的 initializer / LlmClient / agents+tools 目录约定
+- 生产实践参考中已验证的 initializer / LlmClient / agents+tools 目录约定
 - 测试 stub 与 OpenAI 兼容网关注意事项
 
 两者可并存：本技能负责「怎么做」，薄技能可作 API 速查。

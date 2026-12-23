@@ -35,7 +35,7 @@
 
 - **任务域**：技能覆盖的对象或领域，如 `React / Next.js`、`tmux pane`、`LLM Wiki / knowledge base`。
 - **用户意图**：用户可能说出的动作，如创建、摄取、搜索、查询、更新、监控、编排、恢复、排查、优化。
-- **典型场景**：触发技能的具体问题，如“查旧结论”“选择 VM”“做前端页面”“监控 Cursor Agent 是否 STOPPED”。
+- **典型场景**：触发技能的具体问题，如“查旧结论”“选择 VM”“做前端页面”“检查知识库孤立页面”。
 - **产出或行为**：技能会帮助 Agent 做什么，如生成代码、推荐方案、执行消息协议、做 health-check。
 - **常见中英文关键词**：对用户常用中英文混说的领域，保留关键英文，如 `ingest/search/query`、`snapshot/history/provenance`、`zoom/focus/pane`、`EXECUTING/STOPPED`。
 

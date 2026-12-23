@@ -31,13 +31,13 @@ rescue RubyLLM::Error => e
 end
 ```
 
-## 场景 B：瞬态错误重试（c456-aio）
+## 场景 B：瞬态错误重试（生产实践）
 
 ```ruby
 TRANSIENT = /SSL|EOF|timeout|429|502|503|504|Faraday::/i
 
 def with_retries
-  attempts = ENV.fetch("AIO_LLM_RETRIES", "3").to_i
+  attempts = ENV.fetch("APP_LLM_RETRIES", "3").to_i
   try = 0
   begin
     try += 1
@@ -60,13 +60,13 @@ rescue StandardError => e
 end
 ```
 
-## 场景 D：测试 stub 策略（c456-aio）
+## 场景 D：测试 stub 策略（生产实践）
 
 ### stub 触发条件
 
 ```ruby
 def stub_mode?
-  case ENV["AIO_LLM_STUB"]
+  case ENV["APP_LLM_STUB"]
   when "1" then true
   when "0" then false
   else
@@ -122,12 +122,12 @@ end
 
 ### 真实 HTTP
 
-- `AIO_LLM_STUB=0` + VCR cassette
+- `APP_LLM_STUB=0` + VCR cassette
 - 不进 CI 默认；manual smoke only
 
 ## 场景 E：CallLogger / 审计
 
-c456-aio 记录每次调用：`kind`, `purpose`, `model`, `status`, `duration_ms`, `request/response`（注意 PII 裁剪）。
+生产实践记录每次调用：`kind`, `purpose`, `model`, `status`, `duration_ms`, `request/response`（注意 PII 裁剪）。
 
 ```ruby
 CallLogger.record(

@@ -63,7 +63,7 @@ npx skills add c456-com/skills --skill <skill-name> -y
 
 ```bash
 # 示例：书籍录入流水线
-npx skills update llm-wiki-domains book-extract wiki-book-ingest -y
+npx skills update llm-wiki-domains book-extract llm-wiki-book -y
 
 # 示例：仅 Init
 npx skills update llm-wiki-domains -y
@@ -86,14 +86,14 @@ npx skills update llm-wiki-domains -y
 |------|------|
 | `llm-wiki-domains` | 领域 Init、Query、Lint、Git 收尾 |
 | `book-extract` | PDF/拍照 → `raw/books/` |
-| `wiki-book-ingest` | `raw/books/` → `wiki/` |
+| `llm-wiki-book` | `raw/books/` → `wiki/` |
 
 可一次补齐：
 
 ```bash
 npx skills add c456-com/skills --skill llm-wiki-domains -y
 npx skills add c456-com/skills --skill book-extract -y
-npx skills add c456-com/skills --skill wiki-book-ingest -y
+npx skills add c456-com/skills --skill llm-wiki-book -y
 ```
 
 ## 加载已安装技能
@@ -113,5 +113,3 @@ cp "$BOOK_EXTRACT_PATH/references/book-extract.example.json" .config/book-extrac
 python3 "$BOOK_EXTRACT_PATH/scripts/vision_openai_compatible.py" \
   --project-root . --images-dir .tmp/book-extract/<book-name>/pages --output-dir domains/.../pages --resume
 ```
-
-`wiki-book-ingest` 的 example 同理：`{wiki_book_ingest_path}/references/wiki-book-ingest.example.json`。

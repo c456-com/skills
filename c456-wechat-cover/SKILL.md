@@ -2,8 +2,8 @@
 name: c456-wechat-cover
 category: c456
 tags: [c456, wechat, cover, thumbnail, design-system, style-preset]
-description: "公众号封面 — 2.35:1 封面图，带风格库（presets/），同一栏目长期视觉统一。当用户要出公众号封面、做头图、或要求封面风格统一时触发。支持按文章主题自动匹配风格，以及在用户调整后自动沉淀新风格。"
-version: 1.0.0
+description: "公众号封面：按固定版式与风格库（presets/）生成 2.35:1 封面图，保持栏目视觉统一；当用户要出公众号封面、头图或统一封面风格时使用（正文内插图见 c456-wechat-layout）。"
+version: 1.1.1
 related_skills:
   - c456-wechat-layout
   - c456-video
@@ -41,7 +41,7 @@ bash scripts/setup-fonts.sh                              # 字体（Noto Sans SC
 
 ## 风格库（presets/）
 
-每个风格是一个 JSON，存在 `presets/` 下。新增风格就是新增一个 JSON + 一个模板变体。
+每个风格是一个 JSON，存在 `presets/` 下。`render.cjs` 用同一套 `templates/base.html` 按 JSON 参数渲染；新增风格只需在 `presets/` 下新增一个 JSON（配色、字号、装饰开关）。
 
 ```json
 {
@@ -94,7 +94,7 @@ node scripts/render.cjs \
 ### 4. 验收（必做）
 
 - `ffprobe` 确认尺寸 2160×920
-- 用视觉模型看一遍：`python3 ~/.hermes/scripts/vision.py cover-01.png "封面第一眼能抓人吗；文字有没有溢出；左右比例舒服吗"`
+- 用具备看图能力的视觉模型看一遍，问具体问题：封面第一眼能抓人吗；文字有没有溢出；左右比例舒服吗
 - 缩到 900×383 再看一次（微信实际显示尺寸，小图上字还认得出才算过）
 
 ## 自动沉淀新风格
@@ -114,7 +114,7 @@ node scripts/render.cjs \
 - `editorial-01` — 米底 + 点阵 + 左边文字/右边圆形色斑托图标。适合概念解释、工具拆解、科普。
 - `editorial-02-dark` — 同一版式，墨黑底 + 暖白字。适合行业判断、尖锐观点、趋势分析。两套交替用会形成节奏。
 
-新增风格 = 新增一个 `presets/xxx.json`（配色 + 字号 + 装饰开关），同一套 `templates/base.html` 自动生效，不用改 HTML。
+新增风格 = 在 `presets/` 下新增一个 JSON（配色 + 字号 + 装饰开关），同一套 `templates/base.html` 自动生效，不用改 HTML。
 
 ## 坑
 

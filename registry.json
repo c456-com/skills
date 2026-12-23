@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "cli-doc-landing",
-      "description": "CLI 文档介绍页 / CLI landing page generator：当用户要为 CLI 工具生成产品介绍页面、创建命令参考文档、做工具官网、或展示 CLI 的安装/特性/工作流/FAQ 时触发；输出单文件自包含 HTML 页面，结构源自 yixiaoer.cn/cli，独立配色风格。",
+      "description": "CLI 文档介绍页：为命令行工具生成单文件自包含 HTML 产品页（安装、特性、工作流、命令参考、FAQ）；当用户要为 CLI 工具做官网、产品介绍页或命令参考页面时使用。",
       "tags": [
         "cli",
         "landing-page",
@@ -10,11 +10,11 @@
         "documentation",
         "website"
       ],
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "c456-skills-repo",
-      "description": "Maintain the c456-com/skills 技能分发仓库 — README 分类、submodule 管理、registry 注册、Logo 品牌化。元技能，仅仓库维护者使用。",
+      "description": "c456-com/skills 仓库维护：README 分类、submodule、registry 登记与 Logo 品牌化；当用户要维护这个技能仓库的结构或索引时使用（仅维护者）。",
       "tags": [
         "c456",
         "skills",
@@ -22,25 +22,11 @@
         "maintenance",
         "branding"
       ],
-      "version": "1.0.0"
-    },
-    {
-      "name": "c456-team-work",
-      "description": "辉常团队 / multi-agent team workflow：当用户要启动或重启多角色 AI Agent 团队、创建工作组、从 Agency Agents 等职业技能库选择专家角色、处理 handoff/relay/通知、做团队汇报或推进开发闭环时触发；用于团队入口路由、角色边界、助理纪律和多工作组协作。",
-      "tags": [
-        "team",
-        "workflow",
-        "multi-agent",
-        "coordination",
-        "handoff",
-        "relay",
-        "monitoring"
-      ],
-      "version": "1.5.0"
+      "version": "1.1.1"
     },
     {
       "name": "c456-software-dev-sop",
-      "description": "软件开发 SOP / development workflow：当用户要从需求到实现推进功能、修 bug、做兼容性评估、同步文档或验收交付时触发；用于需求分析、理论调研、编码、测试和 llm-wiki 记录。",
+      "description": "软件开发 SOP：按需求理解、理论调研、兼容性评估、编码、测试与文档同步推进功能或修 bug；当用户要按步骤交付变更、评估兼容性影响或做验收记录时使用。",
       "tags": [
         "development",
         "sop",
@@ -48,30 +34,30 @@
         "documentation",
         "knowledge-base"
       ],
-      "version": "1.0.1"
+      "version": "1.2.1"
     },
     {
       "name": "using-c456",
-      "description": "C456 技能路由入口 / using C456 platform skills：当用户明确输入 `/using-c456` 触发路由时使用；用于自动识别当前 C456 工作场景（写文章、做对比、发 playbook、同步 wiki、团队协作、CLI 运维等），并路由到正确的 C456 技能。",
+      "description": "C456 平台技能入口与路由：当用户要写、发布、排版、同步或管理 C456 内容（c456.com、公众号、wiki 同步、CLI 操作等），或输入 /using-c456、不确定用哪个 C456 技能时使用。",
       "tags": [
         "c456",
         "router",
         "meta-skill",
         "entry-point"
       ],
-      "version": "1.0.0"
+      "version": "2.2.0"
     },
     {
       "name": "c456-cli",
-      "description": "C456 CLI 基础能力 — 收录 intake、playbook、assets 管理、列表封面参数、搜索、截图 CDP 与 API 工作流；封面截图与发布流程见 c456-sync 与 c456-publish。",
+      "description": "C456 CLI 操作：用 c456 命令收录内容、管理素材、搜索与截图；当用户要运行或排查 C456 CLI 命令时使用。正文规范用 c456-sync，发布用 c456-publish。",
       "tags": [
         "c456"
       ],
-      "version": "1.4.0"
+      "version": "1.5.1"
     },
     {
       "name": "c456-llm-wiki",
-      "description": "C456 LLM Wiki / c456-sync：当用户要把 llm-wiki 页面发布到 C456、用引用型镜像或 versioned snapshot 绑定线上版本、后接 C456 同步、从 C456 拉回内容、维护 c456-sync/meta.yml 或处理 orphan_local 时触发；用于可插拔 C456 扩展层和 CLI 同步流程。",
+      "description": "C456 LLM Wiki 同步：把 llm-wiki 页面发布到 C456、维护引用型镜像与版本绑定、拉回内容或处理 orphan_local；当用户要同步 wiki 与 c456.com 时使用。",
       "tags": [
         "c456",
         "wiki",
@@ -84,11 +70,11 @@
         "reference-mirror",
         "versioned"
       ],
-      "version": "1.4.0"
+      "version": "1.5.2"
     },
     {
       "name": "c456-sync",
-      "description": "C456 数据同步层 — c456-sync/ 镜像内容撰写规范与配图策略。对外正文格式（无 # 标题、无内部备忘）、截图 vs Unsplash 配图策略、发布前 self-check。与 c456-publish 配合使用。",
+      "description": "对外正文规范：按 c456-sync 格式撰写与自检对外正文，并选择配图方式（截图 vs 概念图）；当用户要写或检查对外正文格式时使用（发布用 c456-publish）。",
       "tags": [
         "c456",
         "sync",
@@ -98,11 +84,11 @@
         "asset",
         "public-content"
       ],
-      "version": "1.3.0"
+      "version": "1.4.1"
     },
     {
       "name": "c456-write",
-      "description": "C456 数据同步层 — 内容写作方法论。三种写作模式：信号研究员（新闻/行业动态）、产品对比（深度 vs 选型）、产品/渠道文章（五段式叙事）。合并自 c456-signal-researcher / c456-signal-product-vs / c456-product-channel-article。",
+      "description": "内容写作方法论：写信号（快讯）、产品对比、工具/渠道介绍与每日策展稿；当用户要写这类对外文章或把素材写成正文时使用（格式自检用 c456-sync，发布用 c456-publish）。",
       "tags": [
         "c456",
         "writing",
@@ -112,11 +98,11 @@
         "article",
         "content"
       ],
-      "version": "1.8.0"
+      "version": "1.9.1"
     },
     {
       "name": "c456-curation-philosophy",
-      "description": "c456 策思路方法论 / curation philosophy：当要设计或调整信息采集策略、决定一条信息该不该收、或做每日简报选稿时触发；定义四轨策展（AI 大事 / 开源与新产品 / GEO 实操 / 素材储备）、信号 + 工具 → 打法的三段论，以及每日简报采集管线与失败恢复路径。",
+      "description": "C456 策展方法论：判断什么信息值得采、如何按四轨筛选并组织每日 AI 简报；当用户要设计或调整采集策略、判断一条信息该不该收、做每日选稿时使用。",
       "tags": [
         "c456",
         "curation",
@@ -127,11 +113,11 @@
         "tool",
         "brief"
       ],
-      "version": "2.0.1"
+      "version": "2.1.1"
     },
     {
       "name": "c456-publish",
-      "description": "C456 数据发布层 — 从 c456-sync 到 C456 线上发布的完整流程。净稿处理、CLI 发布（new/update）、回填本地元数据、长文发布专属、发布后 SEO 分发。合并自 c456-wiki-sync-publish / c456-playbook-publishing / c456-playbook-seo-distribution。",
+      "description": "C456 发布上线：把净稿发布到 c456.com、回填元数据并做发布后 SEO 分发；当用户要上传并对外发布或更新已发布内容时使用。正文格式先用 c456-sync。",
       "tags": [
         "c456",
         "publish",
@@ -141,11 +127,11 @@
         "seo",
         "distribution"
       ],
-      "version": "1.3.0"
+      "version": "1.4.1"
     },
     {
       "name": "c456-rails-startup",
-      "description": "Rails startup / Rails + Inertia + React：当用户要从零创建 Rails 全栈应用、安装 Ruby/asdf、集成 Inertia.js、React、TypeScript、Vite、shadcn/ui、Tailwind CSS v4 或验证 hello-world 时触发；用于脚手架和环境搭建。",
+      "description": "Rails 全栈脚手架：从零搭建 Rails + Inertia + React + shadcn/ui + Tailwind v4 并验证 hello-world；当用户要新建 Rails 全栈项目时使用。",
       "tags": [
         "rails",
         "inertia",
@@ -156,11 +142,11 @@
         "scaffold",
         "full-stack"
       ],
-      "version": "1.0.1"
+      "version": "1.1.1"
     },
     {
       "name": "book-extract",
-      "description": "书籍素材提取 / book extract：当用户要把 PDF、扫描件、拍照书页、OCR 书页或 MinerU 输出转成 raw/books/ Markdown + 图片时触发；用于书籍入库前的素材提取和来源整理。",
+      "description": "书籍素材提取：把 PDF、扫描件或拍照书页提取为可入库的 Markdown 与图片；当用户要把书页/PDF 提取成书籍素材时使用，不用于后续的书籍编译（用 llm-wiki-book）。",
       "tags": [
         "knowledge-base",
         "book",
@@ -168,11 +154,11 @@
         "vision",
         "mineru"
       ],
-      "version": "1.1.3"
+      "version": "3.2.2"
     },
     {
       "name": "llm-wiki-book",
-      "description": "书籍知识编译 / book ingest：当用户要把 raw/books/ 连续书页录入、消化、整理到领域 llm-wiki，或基于书籍知识查询时触发；用于连续内容窗口理解、概念/案例/故事提取与交叉链接维护。",
+      "description": "书籍知识编译：把已提取的书籍连续页消化成可查询的知识网络，整理概念、案例与论证链；当用户要把整本书编译进 llm-wiki 或基于已录入书籍查询时使用（提取用 book-extract）。",
       "tags": [
         "wiki",
         "books",
@@ -181,11 +167,11 @@
         "cases",
         "query"
       ],
-      "version": "0.2.0"
+      "version": "0.3.1"
     },
     {
       "name": "llm-wiki",
-      "description": "卡帕西 LLM Wiki / knowledge base / wiki notes：当用户要建知识库、摄取资料 ingest、写入 Markdown wiki、搜索 search、查询 query、整理笔记、总结研究或做 health-check 时触发；用于互联 Markdown 知识库读写维护。",
+      "description": "LLM Wiki 知识库：用互联 Markdown 摄取资料、建立概念/实体页、搜索查询并维护知识库；当用户要建知识库、归档资料或查询已有 wiki 时使用（多领域用 llm-wiki-domains）。",
       "tags": [
         "wiki",
         "knowledge-base",
@@ -198,11 +184,11 @@
         "query",
         "rag-alternative"
       ],
-      "version": "1.2.0"
+      "version": "1.3.1"
     },
     {
       "name": "llm-wiki-domains",
-      "description": "LLM Wiki Domains / multi-domain knowledge base：当用户要为多个主题建立隔离知识库、跨领域搜索/query、路由资料、维护根层 purpose/overview 或做多领域 health-check 时触发；用于每域独立 llm-wiki 与 meta-wiki 导航。",
+      "description": "多领域 LLM Wiki：为多个主题建立彼此隔离的知识库，维护根层导航、跨领域路由与资料归属；当用户要搭建多领域知识库、决定资料归哪个领域或做跨领域检索与健康检查时使用。",
       "tags": [
         "wiki",
         "knowledge-base",
@@ -214,78 +200,11 @@
         "query",
         "meta-wiki"
       ],
-      "version": "0.3.1"
-    },
-    {
-      "name": "tmux-cursor-agent",
-      "description": "Cursor Agent over tmux：当用户要控制、监控或给 tmux 中的 Cursor AI Agent 发消息，判断 EXECUTING/STOPPED、取消执行、轮询 daemon、处理 CURSOR-STOPPED 通知或 pane 级监控时触发；用于状态检测和四步消息协议。",
-      "tags": [
-        "tmux",
-        "cursor",
-        "agent",
-        "automation",
-        "monitoring"
-      ],
-      "version": "0.4.7"
-    },
-    {
-      "name": "tmux-pane-workspace",
-      "description": "Tmux pane workspace / zoom / layout / meeting：当用户要在 tmux 中聚焦或放大 pane、读取/输入/发送消息、管理多 pane 工作区、创建圆桌会议/多窗口讨论、维护会议日志、从 Agency Agents 等职业角色库选择专家 pane，或为 tmux-cursor-agent、tmux-trae-agent、tmux-codex-agent 等具体 Agent 技能提供 workspace 边界时触发；用于通用 pane 可见性、布局与会议协作。",
-      "tags": [
-        "tmux",
-        "pane",
-        "workspace",
-        "zoom",
-        "layout",
-        "meeting",
-        "multi-agent"
-      ],
-      "version": "2.1.0"
-    },
-    {
-      "name": "tmux-opencode-agent",
-      "description": "OpenCode Agent over tmux：当用户要把活派给 tmux 中的 OpenCode、判断它哪一轮说完（SSE 终态）、处置 Permission required 权限面板与 AskUserQuestion 提问面板、切换会话 tab、取消执行（Esc 两次）或挂监控探针时触发；用于可见 TUI 编排与可靠终态判定。",
-      "tags": [
-        "opencode",
-        "tmux",
-        "monitoring",
-        "orchestration",
-        "sse",
-        "permissions"
-      ],
-      "version": "1.3.0"
-    },
-    {
-      "name": "cursor-hook-monitor",
-      "description": "Cursor Agent hook 监控 / cursor-agent hook monitor / 屏监控与后台通知投递：当用户要精准判断 tmux 中 cursor-agent 哪一轮对话结束、排查‘没收到提醒’是没检测到还是检测到未送达、给已在跑的 cursor-agent 补装 hook 接管、并行多个 cursor-agent 按会话归因，或复盘对话时间线时触发；用于安装 hook 事件流（stop/afterAgentResponse）、用时间窗丢弃假空闲、按事件名做 per-match 推送或命中后退出投递、落事件文件并在每回合回读兜底，输出 STAGE-DONE/QUESTION-PANEL 信号。",
-      "tags": [
-        "cursor",
-        "cursor-agent",
-        "hook",
-        "monitoring",
-        "tmux",
-        "orchestration",
-        "notification",
-        "delivery"
-      ],
-      "version": "1.1.0"
-    },
-    {
-      "name": "doc-driven-multi-agent",
-      "description": "文档驱动多代理协作 / document-driven multi-agent：当用户要定义 AI Agent 角色 SOP、handoff 三要素、G0-G4 门禁、越界拒绝、团队配置持久化或跨平台协作协议时触发；适用于 Cursor/Claude Code/Copilot/Gemini/Hermes 等。",
-      "tags": [
-        "multi-agent",
-        "coordination",
-        "document-driven",
-        "handoff",
-        "sop",
-        "workflow"
-      ],
-      "version": "1.2.0"
+      "version": "0.5.1"
     },
     {
       "name": "camofox-scraping",
-      "description": "用户或任意 AI Agent 需要真实浏览器打开、访问、阅读、交互、调试或采集网页时使用；支持 CamoFox / Camoufox、browser automation、headless 与 headed browser、web scraping，覆盖公开或动态网页、有头人工登录、无头浏览、批量抓取，以及 Cloudflare、反爬和登录墙场景。⚠️ 须使用 fork 版 xiaohui-zhangxh/camofox-browser —— 官方 npm 包在 macOS 上有阻断性 bug。",
+      "description": "真实浏览器抓取：用 CamoFox 打开、交互或采集网页，支持无头/有头、登录态与 Cloudflare；当需要真实浏览器访问网页、截图或抓取时使用（需 fork 版 v1.17）。",
       "tags": [
         "scraping",
         "camofox",
@@ -294,11 +213,11 @@
         "cloudflare",
         "anti-detection"
       ],
-      "version": "3.0.0"
+      "version": "3.1.1"
     },
     {
       "name": "product-niche-discovery",
-      "description": "产品赛道发现 / product niche discovery：当用户要找赛道、挖痛点、做 market research、竞品/差评/定价抓取、生成关键词或准备 PMF/JTBD 分析原始材料时触发；用于 52 渠道执行层调研。",
+      "description": "产品赛道发现：通过多渠道遍历与关键词扩展，采集竞品、差评、定价与需求信号，为选赛道和 PMF/JTBD 分析提供原始材料；当用户要找产品方向、挖用户痛点或做市场调研采集时使用。",
       "tags": [
         "product-discovery",
         "pain-points",
@@ -306,11 +225,11 @@
         "niche-finding",
         "competitive-analysis"
       ],
-      "version": "1.2.2"
+      "version": "1.3.1"
     },
     {
       "name": "short-viral-content",
-      "description": "短视频爆款内容 / short viral content：当用户要为小红书、抖音、视频号等生成标题、关键词、描述、话题标签，或基于中心思想/受众偏好做高热长尾词调研时触发；用于平台化内容包装。",
+      "description": "短视频爆款内容：基于真实搜索长尾词与人群偏好，为小红书、抖音、视频号生成标题、关键词、描述与话题标签；当用户要做短视频平台的内容包装或爆款标题调研时使用。",
       "tags": [
         "short-video",
         "marketing",
@@ -320,11 +239,11 @@
         "douyin",
         "wechat"
       ],
-      "version": "1.1.1"
+      "version": "1.2.1"
     },
     {
       "name": "llm-wiki-versioned",
-      "description": "LLM Wiki versioned / history / provenance：当用户要更新知识页但保留旧结论、查历史版本、做 version diff、恢复页面、追踪事实漂移或检查 snapshot/search history 时触发；用于 .versioned/ 快照和历史搜索规则。",
+      "description": "LLM Wiki 版本历史：更新知识页前保存快照、查旧版本、做版本对比与恢复，并追踪事实漂移；当用户要保留旧结论、回溯历史或检查页面 provenance 时使用（普通读写用 llm-wiki）。",
       "tags": [
         "wiki",
         "versioning",
@@ -336,11 +255,11 @@
         "search",
         "search-rules"
       ],
-      "version": "3.0.1"
+      "version": "3.1.1"
     },
     {
       "name": "c456-wechat-publish",
-      "description": "公众号发布 HTML 排版：当用户需要把 C456 内容（信号/打法）转为公众号兼容的 inline-style HTML 时触发；用于全 section 标签、暖橙品牌色、横向对比表列交替背景、H2 居中底橙线的公众号排版输出。配合 c456-voice-journalist 使用。",
+      "description": "公众号 HTML：把 C456 信号/指南转成可粘贴到公众号后台的 inline-style HTML（纯白底、暖橙点缀）；当用户要把 C456 内容排成公众号文章或套用品牌组件时使用。",
       "tags": [
         "c456",
         "wechat",
@@ -350,11 +269,11 @@
         "公众号",
         "排版"
       ],
-      "version": "2.3.0"
+      "version": "2.4.1"
     },
     {
       "name": "ceo-product-argumentation",
-      "description": "产品方向正反论证 / CEO decision framework：当用户要对一个新想法、新产品方向、新商业假设做结构化可行性判断时触发；用于第一性原理分析、JTBD 价值主张、RAT 最危险假设测试、ERRC 蓝海定位、事前验尸、逆向思维、AI 替代悖论检查、可复制性分析和加权汇总打分，输出 GO/NO-GO 判断和验证节奏。",
+      "description": "产品方向正反论证：用第一性原理、JTBD、RAT、ERRC、事前验尸等框架检验新想法并给出 GO/NO-GO 与验证节奏；当用户要对新产品方向或商业假设做结构化可行性判断时使用。",
       "tags": [
         "product",
         "strategy",
@@ -362,11 +281,11 @@
         "ceo",
         "validation"
       ],
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "c456-ruby-llm",
-      "description": "RubyLLM gem guide for Rails AI apps: chat, tool-calling, agents vs workflows, streaming/SSE, structured schema, multimodal attachments, acts_as_chat, embeddings, and test stubs. Use when building or refactoring LLM features in Ruby/Rails (incl. OpenAI-compatible gateways).",
+      "description": "RubyLLM 指南：在 Rails 应用中接入 ruby_llm，完成对话、工具调用、Agent/Workflow、流式输出、结构化输出与测试；当用户要用或改造 RubyLLM 功能时使用。",
       "tags": [
         "ruby",
         "rails",
@@ -378,11 +297,11 @@
         "streaming",
         "openai"
       ],
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "c456-video",
-      "description": "讲解型短视频 — 教学主线、一场景一想法、固定机位、3:4 画幅、HyperFrames 渲染 MP4。",
+      "description": "讲解型短视频：把概念、文章或笔记做成教学主线清晰的科普动画并用 HyperFrames 渲染 MP4；当用户要制作讲解短片、视频号/抖音内容时使用；GIF 动图用 c456-gif。",
       "tags": [
         "c456",
         "video",
@@ -390,11 +309,11 @@
         "short-video",
         "hyperframes"
       ],
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "c456-wechat-layout",
-      "description": "公众号图文排版 — 标题层级、重点三档、深色模式适配、按段落配图、交付自检。",
+      "description": "公众号图文排版：按标题层级、重点分级、深色模式与按段落配图规则排版并自检；当用户要排版公众号文章，或要解决难读、层级乱与配图问题时使用。",
       "tags": [
         "c456",
         "wechat",
@@ -402,29 +321,29 @@
         "typography",
         "darkmode"
       ],
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "c456-wechat-cover",
-      "description": "公众号封面 — 2.35:1，带风格库 presets/，栏目长期视觉统一，可自动沉淀新风格。",
+      "description": "公众号封面：按固定版式与风格库（presets/）生成 2.35:1 封面图，保持栏目视觉统一；当用户要出公众号封面、头图或统一封面风格时使用（正文内插图见 c456-wechat-layout）。",
       "tags": [
         "c456",
         "wechat",
         "cover",
         "design-system"
       ],
-      "version": "1.0.0"
+      "version": "1.1.1"
     },
     {
       "name": "c456-gif",
-      "description": "GIF 动图 — 视频转 GIF（≤300 帧，公众号可用）或手写 SVG 逐帧小动图。",
+      "description": "GIF 动图制作：把视频转成公众号可用的 GIF（≤300 帧）或手写 SVG 小动图；当用户要做公众号配图动效、视频转 GIF 时使用。讲解短视频用 c456-video。",
       "tags": [
         "c456",
         "gif",
         "ffmpeg",
         "animation"
       ],
-      "version": "1.0.0"
+      "version": "1.1.1"
     }
   ]
 }

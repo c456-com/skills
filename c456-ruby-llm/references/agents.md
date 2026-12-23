@@ -24,11 +24,11 @@ SupportAgent.new.ask "How do I reset API key?"
 # 或 SupportAgent.chat.ask "..."  → 返回 RubyLLM::Chat
 ```
 
-## 场景 B：OpenAI 兼容网关 + c456-aio 模式
+## 场景 B：OpenAI 兼容网关 + 生产实践模式
 
 ```ruby
 class MonitorPromptAgent < RubyLLM::Agent
-  model ENV.fetch("AIO_LLM_MODEL", "deepseek-v4-flash"),
+  model ENV.fetch("APP_LLM_MODEL", "deepseek-v4-flash"),
         provider: :openai,
         assume_model_exists: true
 
@@ -119,4 +119,4 @@ result = CriticAgent.new.ask("Task: ...\nDraft: ...").content
 ## 延伸阅读
 
 - 多 Agent 编排 → [agentic-workflows.md](agentic-workflows.md)
-- c456 边界 → [c456-aio-patterns.md](c456-aio-patterns.md)
+- c456 边界 → [production-patterns.md](production-patterns.md)

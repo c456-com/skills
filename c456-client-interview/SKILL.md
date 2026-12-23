@@ -2,8 +2,8 @@
 name: c456-client-interview
 category: c456
 tags: [c456, interview, client, onboarding, profile, journalist]
-description: "记者式客户采访技能。当面对新客户时，通过结构化采访收集客户画像：产品/服务是什么、目标受众是谁、想达到什么目的、地域范围、能力边界。输出标准化的客户画像 JSON，供 c456-strategy-creator 生成定制采集策略。"
-version: 1.0.0
+description: "客户采访：通过结构化提问了解新客户的产品、受众、目标与能力边界，产出客户画像 JSON；当用户要采访客户或为定制策略准备画像时使用，生成策略用 c456-strategy-creator。"
+version: 1.1.1
 related_skills:
   - c456-curation-philosophy
   - c456-strategy-creator
@@ -49,97 +49,13 @@ related_skills:
 
 ## §2 采访提纲
 
-### 第一轮：产品与赚钱模式
-
-核心问题：**客户靠什么赚钱？**
-
-| 问题 | 目的 |
-|------|------|
-| 您的产品/服务是什么？一句话说清。 | 明确核心业务 |
-| 用户为什么要为这个产品付费？ | 明确价值主张 |
-| 您的商业模式是什么？（订阅/课程/咨询/电商/广告） | 明确收入模型 |
-| 目前每月/每年的收入大概在什么范围？ | 明确规模 |
-| 您的核心竞争优势是什么？别人为什么选您不选竞品？ | 明确差异化 |
-| 您最想通过这个采访解决什么问题？ | 明确诉求 |
-
-### 第二轮：目标受众与渠道
-
-核心问题：**客户想影响谁？**
-
-| 问题 | 目的 |
-|------|------|
-| 您的典型客户是谁？（个人/企业/开发者/管理者） | 明确受众画像 |
-| 客户的规模/预算/技术水平如何？ | 明确受众特征 |
-| 客户主要在哪些平台/渠道活动？ | 明确触达渠道 |
-| 您目前用哪些渠道做营销/分发？效果如何？ | 明确现有渠道 |
-| 您的内容主要用什么语言？ | 明确语言范围 |
-| 客户的地域分布？（国内/海外/特定国家） | 明确地域 |
-
-### 第三轮：能力边界与资源
-
-核心问题：**客户自己能做什么？**
-
-| 问题 | 目的 |
-|------|------|
-| 您或团队的技术水平如何？（会写代码/会用工具/不会） | 明确技术门槛 |
-| 您每天/每周有多少时间可以投入内容营销？ | 明确时间预算 |
-| 您的营销预算大概多少？（$0 / 少量 / 有预算） | 明确资源 |
-| 您现有的内容资产有哪些？（文章/视频/代码/课程） | 明确素材 |
-| 您用哪些工具？（AI 工具/建站/邮件/社交媒体管理） | 明确工具栈 |
-
-### 第四轮：期望与验收
-
-核心问题：**客户怎么算「成功」？**
-
-| 问题 | 目的 |
-|------|------|
-| 您希望 30 天后达到什么效果？ | 明确短期目标 |
-| 您希望 90 天后达到什么效果？ | 明确中期目标 |
-| 您怎么衡量效果？（流量/收入/用户数/品牌认知） | 明确衡量标准 |
-| 您最担心的风险或障碍是什么？ | 明确顾虑 |
-| 您希望每天收到什么形式的信息？（清单/分析/方案） | 明确交付形式 |
+四轮问题清单（每轮 5-6 个问题及各自目的）见 `references/interview-outline.md`。
 
 ---
 
 ## §3 输出格式
 
-每次采访完成后，输出一个标准化的客户画像 JSON：
-
-```json
-{
-  "client": {
-    "name": "客户名称/代号",
-    "product": "产品一句话描述",
-    "valueProposition": "用户为什么付费",
-    "businessModel": "subscription | course | consulting | ecommerce | ads | other",
-    "revenueScale": "pre-revenue | early | growing | scaled",
-    "competitiveEdge": "核心竞争优势",
-    "primaryGoal": "首要诉求"
-  },
-  "audience": {
-    "type": "individual | enterprise | developer | manager | mixed",
-    "scale": "small | medium | large",
-    "techLevel": "none | basic | technical | expert",
-    "platforms": ["平台1", "平台2"],
-    "language": "zh | en | both",
-    "region": "china | global | specific"
-  },
-  "capability": {
-    "techLevel": "none | basic | technical | expert",
-    "timeBudget": "每周小时数",
-    "marketingBudget": "每月美元数",
-    "existingAssets": ["asset1", "asset2"],
-    "toolStack": ["tool1", "tool2"]
-  },
-  "expectation": {
-    "goal30d": "30天目标",
-    "goal90d": "90天目标",
-    "kpi": "衡量标准",
-    "concerns": "主要顾虑",
-    "deliveryFormat": "daily-list | weekly-analysis | full-playbook"
-  }
-}
-```
+标准客户画像 JSON（`client` / `audience` / `capability` / `expectation` 四段字段及枚举取值）见 `references/profile-schema.md`。
 
 ---
 
@@ -169,6 +85,8 @@ related_skills:
 
 ## 参考
 
+- 采访提纲：`references/interview-outline.md`
+- 画像 JSON 格式：`references/profile-schema.md`
 - 方法论文档：`c456-curation-philosophy`
 - 策略生成：`c456-strategy-creator`
 - 写作结构：`c456-write`

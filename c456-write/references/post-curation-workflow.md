@@ -33,7 +33,7 @@ c456 不是新闻媒体。策展的终极目的是 **为用户出可执行的方
    - 元宝 → 公众号
    - DeepSeek → 网页 SEO 优化
    - 见 `c456-strategy-creator` §7 AISO 模块
-5. **按 c456-write §A 撰写信号**：使用 c456-write 结构 + c456-voice-journalist 声线 + c456-sync 格式
+5. **按 c456-write §A 撰写信号**：使用 c456-write 结构（含声线规则）+ c456-sync 格式（c456-voice-journalist 未安装、上游也无，不强制）
 6. **发布信号**：`c456 signal new --body-file --description` → `c456 signal update <id> --publish`
 7. **更新本地元数据**：记录 c456-id、c456-url（用 `/signals/<id>` 不是 `/intakes/<id>`）
 8. **（如需要公众号版）按 c456-write §E 撰写公众号长文**：六段式结构，加入中国市场监管对应分析，保存为本地文件或直接输出给用户
@@ -69,6 +69,6 @@ c456 不是新闻媒体。策展的终极目的是 **为用户出可执行的方
 | **问客户「要不要加这个源」** | 用户纠正：你是专家，你自己判断。技能应该是自我进化的，不是问客户怎么办 |
 | **用旧策略思维重新策展** | 改完了 cron prompt 后手动跑策展，却仍然按旧思维（科技新闻+附打法建议）筛选内容。换策略要换**整套筛选逻辑**，不只是加个「打法建议」尾巴 |
 | **环境：web_extract 后端不可用** | 本机 web.extract_backend 是 ddgs（仅搜索），`web_extract` 直接报「cannot extract URL content」。抓原文一律 `curl -sL -A "Mozilla/5.0…"`；被 Cloudflare 拦的源（Search Engine Land / Moz / CMI）改用 `https://r.jina.ai/<完整URL>` 代理拿 Markdown |
-| **发布技能不在当前 profile** | `c456-cli` / `c456-publish` / `c456-sync` 可能未装进 profile（本会话只有 `c456-write` + `c456-curation-philosophy`）。真源在 `~/Codes/c456-com/skills/`，备份在 `~/.hermes-bak/profiles/hermes-c456/skills/`——按需读，别以为流程丢了 |
+| **发布技能不在当前 profile** | `c456-cli` / `c456-publish` / `c456-sync` 可能未装进 profile（本会话只有 `c456-write` + `c456-curation-philosophy`）。真源在技能仓库（`<skills-repo>`，任意 clone 路径）的对应技能目录，按需读 `SKILL.md`，别以为流程丢了 |
 | **只用 HTTP 200 判断「已公开」** | c456 是 SPA，未发布/404 也返回 200。必须 curl 页面 HTML 后 grep 标题/正文关键词（如正文里的专有名词）确认内容真的渲染出来，或看该条是否已进公开搜索结果 |
 | **素材 URL 与本地镜像对不上** | `c456 asset upload` 返回的 `previewUrl` 会被服务端重新签名（同一 asset id，路径与哈希都变）。`c456:asset/<id>` 才是稳定锚；回填本地镜像时从 `c456 intake show <id>` 取**实际生效**的 URL，别照抄 upload 的返回值 |

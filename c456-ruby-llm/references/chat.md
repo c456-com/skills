@@ -61,7 +61,7 @@ chat = RubyLLM.chat
 业务代码不直接散落 `RubyLLM.chat`，经薄 façade：
 
 ```ruby
-# app/services/my_app/llm_client.rb — 模式见 references/c456-aio-patterns.md
+# app/services/my_app/llm_client.rb — 模式见 references/production-patterns.md
 client = MyApp::LlmClient.new
 result = client.chat("prompt")
 parsed = client.chat_json(system: "...", user: "...")

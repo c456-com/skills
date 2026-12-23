@@ -94,7 +94,7 @@ end
 ## 反模式
 
 - ❌ Tool description 当 system prompt 重复发送
-- ❌ Tool 内隐式落库 — Agent 边界见 [c456-aio-patterns.md](c456-aio-patterns.md)
+- ❌ Tool 内隐式落库 — Agent 边界见 [production-patterns.md](production-patterns.md)
 - ❌ 一个 Tool 做 5 件事 — 拆原子 Tool，Workflow 编排
 
 ## 目录约定（Rails）
@@ -105,4 +105,4 @@ app/agents/         # RubyLLM::Agent 子类
 app/workflows/      # 纯 Ruby 编排（可选）
 ```
 
-参考 c456-aio：`WebSearchTool`、`FetchPageTool`、`SelectFetchTargetsTool` 等。
+参考生产实践：`WebSearchTool`、`FetchPageTool`、`SelectFetchTargetsTool` 等。

@@ -24,7 +24,7 @@ end
 
 **Tool 流**：文本 → `tool_calls` → 执行 Tool → 继续文本。前端必须展示 Tool 卡片，不能压成一条「处理中…」。
 
-## 场景 B：Rails Job + 可 resume SSE（c456-aio 架构）
+## 场景 B：Rails Job + 可 resume SSE（参考应用架构）
 
 ```
 POST /chats/:id/messages     → 落库 user msg → enqueue ChatStreamJob → 202 + streamId
@@ -58,7 +58,7 @@ Encoder 对照 [AI SDK Stream Protocol](https://ai-sdk.dev/docs/ai-sdk-ui/stream
 
 ## 场景 C：网关非流式超时 → 流式收全文
 
-c456-aio `LlmClient#chat_streamed`：慢引擎非流式响应可能被网关 60s 切断，统一走：
+参考应用 `LlmClient#chat_streamed`：慢引擎非流式响应可能被网关 60s 切断，统一走：
 
 ```ruby
 def chat_streamed(prompt)

@@ -2,18 +2,13 @@
 
 ## 1. 来源与目录
 
-唯一允许的 GitHub fork：
+必须使用实现 v1.17 契约的 CamoFox fork；clone 地址由使用者通过 `CAMOFOX_REPO_URL` 指定（HTTPS 或 SSH 均可），本仓库不硬编码某个账号。
 
-- HTTPS：<https://github.com/xiaohui-zhangxh/camofox-browser>
-- SSH：`git@github.com:xiaohui-zhangxh/camofox-browser.git`
-
-本机固定目录：`~/Codes/camofox-browser-fork`。
-
-其他机器可以使用自己的绝对目录，但必须把它写入
+clone 目录：任选一个绝对路径记为 `CAMOFOX_LOCAL_ROOT`，并写入
 `~/.camofox/camofox-local-root.txt`。记录文件是本机运行约定，不提交到任何仓库：
 
 ```bash
-CAMOFOX_REPO_URL="git@github.com:xiaohui-zhangxh/camofox-browser.git"
+CAMOFOX_REPO_URL="<你的 fork 仓库地址>"
 CAMOFOX_LOCAL_ROOT="/absolute/path/to/camofox-browser-fork"
 CAMOFOX_LOCAL_ROOT_RECORD="$HOME/.camofox/camofox-local-root.txt"
 
@@ -35,8 +30,7 @@ test -z "$(git status --porcelain=v1 --untracked-files=all)"
 node -e 'const p=require("./package.json"); if (p.version !== "1.17.0") process.exit(1)'
 ```
 
-本机把上面的 `CAMOFOX_LOCAL_ROOT` 替换为固定路径；其他机器也必须使用
-同一个已记录值，不能在不同步骤切换目录。
+所有命令使用同一个已记录的 `CAMOFOX_LOCAL_ROOT`，不能在不同步骤切换目录。
 
 ## 2. 锁依赖、严格编译、构建
 

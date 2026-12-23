@@ -2,8 +2,8 @@
 name: product-niche-discovery
 category: research
 tags: [product-discovery, pain-points, market-research, niche-finding, competitive-analysis]
-description: "产品赛道发现 / product niche discovery：当用户要找赛道、挖痛点、做 market research、竞品/差评/定价抓取、生成关键词或准备 PMF/JTBD 分析原始材料时触发；用于 52 渠道执行层调研。"
-version: 1.2.2
+description: "产品赛道发现：通过多渠道遍历与关键词扩展，采集竞品、差评、定价与需求信号，为选赛道和 PMF/JTBD 分析提供原始材料；当用户要找产品方向、挖用户痛点或做市场调研采集时使用。"
+version: 1.3.1
 author: c456-com
 license: MIT
 platforms: [macos, linux]
@@ -54,61 +54,11 @@ metadata:
 
 ## 渠道图谱
 
-```
-社区讨论 (13)
-  ├── Reddit r/selfhosted, r/SaaS, r/startups, r/entrepreneur, r/SideProject
-  ├── Hacker News, Indie Hackers, SaaStr
-  ├── X/Twitter Search, Dev.to, Slashdot
-  └── LinkedIn, Facebook Groups, Discord 社群
-
-产品发现 (10)
-  ├── ProductHunt (+ Topics), SaaSHub
-  ├── BetaList, Launching Next, Uneed.best, DevHunt, Peerlist, MicroLaunch
-  └── AlternativeTo, Alternative.me
-
-开发者渠道 (4)
-  ├── GitHub Issues, Discussions, Stack Overflow
-  └── StackShare, Chrome Web Store
-
-评价平台 (15)
-  ├── G2, Capterra, GetApp, Software Advice
-  ├── PeerSpot, SaaSworthy, SoftwareWorld
-  ├── Trustpilot, AppSumo, Crozdesk
-  ├── App Store, Google Play, Amazon Reviews
-  └── G2 Competitors, G2 Grid Reports
-
-中文社区 (8)
-  ├── 知乎, V2EX, 少数派, 小红书
-  ├── 虎嗅, 36氪, 掘金
-  ├── B站/抖音评论区, PMCAFF, 人人都是产品经理
-  ├── 豆瓣小组, 虎扑, 什么值得买
-  └── 知识星球, 牛客网, 脉脉
-
-趋势数据 (3)
-  ├── Google Trends, Exploding Topics, AnswerThePublic
-```
+按类别速览见 `references/channel-map.md`；完整渠道配置（ID、优先级、搜索模式、URL 模板）见 `references/channels.json`。
 
 ## 关键词生成 SOP（四步法）
 
-见 `references/keyword-sop.md` 完整版。
-
-### 速查：五维扩展矩阵
-
-| 维度 | 用途 | 中文模板 | 英文模板 |
-|------|------|---------|---------|
-| 疑问/求助 | 挖需求 | X怎么选、为什么X慢 | how to choose X, why is X slow |
-| 吐槽/负面 | 挖痛点 | X难用、X太卡、弃用X | X sucks, frustrated with X |
-| 对比/替代 | 挖竞品空隙 | A vs B、X替代品 | X alternative, better than X |
-| 场景+人群 | 扩覆盖面 | 学生用X、团队X | [use case] + [audience] + X |
-| 功能+属性 | 抓长尾 | 支持Y的X、离线X | X with Y, open source X |
-
-### 搜索技巧
-
-```
-site:reddit.com "keyword" (frustrating OR sucks OR alternative)
-site:zhihu.com "关键词" (难用 OR 替代品 OR 避雷)
-site:g2.com "product" "wish it had"
-```
+速查：种子词（3-8 个）→ 五维扩展（疑问/吐槽/对比/场景+人群/功能+属性）→ 工具放大 → AI 补全。完整版（含五维中英文矩阵、搜索技巧、工具清单与 AI 提示词）见 `references/keyword-sop.md`。
 
 ## 工作流
 
@@ -137,17 +87,7 @@ site:g2.com "product" "wish it had"
 
 ## 与 phuryn/pm-skills 的桥接
 
-本技能产出**原始数据**，phuryn 做**方法论分析**：
-
-```
-本技能产出样本                   phuryn/pm-skills 分析
-──────────                       ───────────────────
-差评/吐槽/需求原始数据            → competitor-analysis
-用户提问/替代品数据                → customer-journey-map
-定价页数据                        → business-model / pricing-strategy
-产品功能对比                      → analyze-feature-requests
-目标人群反馈                      → persona-generator
-```
+本技能产出**原始数据**，phuryn 做**方法论分析**（差评/吐槽 → competitor-analysis；用户提问/替代品 → customer-journey-map；定价页 → pricing-strategy；功能请求 → analyze-feature-requests；目标人群反馈 → persona-generator）。完整映射矩阵、输出包 JSON 规范与实战示例见 `references/phuryn-bridge.md`。
 
 ## 验证原则
 
@@ -162,4 +102,6 @@ site:g2.com "product" "wish it had"
 
 - [phuryn/pm-skills](https://github.com/phuryn/pm-skills) — 方向层方法论框架
 - `references/channels.json` — 52 个渠道注册表 + channels.user.json 合并机制
+- `references/channel-map.md` — 渠道图谱（按类别）
 - `references/keyword-sop.md` — 关键词生成四步 SOP
+- `references/phuryn-bridge.md` — 与 phuryn/pm-skills 的桥接与输出格式

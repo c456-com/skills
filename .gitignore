@@ -5,3 +5,8 @@ __pycache__/
 
 # 本机技能安装记录（含本机绝对路径，由 npx skills 在本机生成，不入库）
 skills-lock.json
+
+# c456-wechat-cover 运行生成物（scripts/setup-fonts.sh 下载字体、scripts/render.cjs 生成 _build.html；本机遗留 rust*.svg 未被预设引用，均不入库）
+c456-wechat-cover/assets/fonts/
+c456-wechat-cover/templates/_build.html
+c456-wechat-cover/assets/rust*.svg

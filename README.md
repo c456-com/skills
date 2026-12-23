@@ -2,24 +2,23 @@
 
 C456 系列技能库。安装与更新统一使用 **[Vercel `npx skills`](https://github.com/vercel-labs/skills)**（GitHub 为技能源）。
 
-> **快速入口**：如果你在处理 C456 相关工作（写文章、做对比、发布 playbook、同步 wiki、团队协作等）但不确定用哪个技能，在对话中输入 `/using-c456`。技能会自动识别当前工作场景并路由到最合适的技能。
+> **快速入口**：如果你在处理 C456 相关工作（写文章、做对比、发布、同步 wiki、公众号排版、视频等）但不确定用哪个技能，在对话中输入 `/using-c456`。技能会按任务场景路由到对应技能，本地缺少该技能时会从 GitHub 按需安装。
 
 常见场景快速选择：
 
 | 场景 | 推荐技能 |
 |------|----------|
 | 不确定 C456 任务该用哪个技能 | [using-c456](using-c456/SKILL.md) |
-| 写对外正文、检查格式、配图策略 | [c456-sync](c456-sync/SKILL.md) |
-| 写信号/产品对比/渠道文章 | [c456-write](c456-write/SKILL.md) |
-| 发布上线、净稿、回填元数据、SEO 分发 | [c456-publish](c456-publish/SKILL.md) |
-| 转为公众号 HTML 排版发布 | [c456-wechat-publish](c456-wechat-publish/SKILL.md) |
-| [c456-video](c456-video/SKILL.md) | **内容生产** — 讲解型短视频：教学主线、一屏一概念、固定机位、3:4 画幅，HyperFrames 渲染 MP4（含开源字体/图标/Lottie 素材方案） |
-| [c456-wechat-layout](c456-wechat-layout/SKILL.md) | **内容生产** — 公众号排版：标题层级、重点三档、深色模式适配、按段落配图、交付自检（品牌组件见 c456-wechat-publish） |
-| [c456-wechat-cover](c456-wechat-cover/SKILL.md) | **内容生产** — 公众号封面：2.35:1，带风格库 presets/，按主题自动匹配，可自动沉淀新风格 |
-| [c456-gif](c456-gif/SKILL.md) | **内容生产** — GIF 动图：视频转 GIF（≤300 帧）或手写 SVG 逐帧小动图 |
-| 把 llm-wiki 内容发布到 C456 或拉回本地 | [c456-llm-wiki](c456-llm-wiki/SKILL.md) |
-| intake、assets、搜索、截图、CDP、API 操作 | [c456-cli](c456-cli/SKILL.md) |
-| 启动多角色 AI Agent 团队协作 | [c456-team-work](c456-team-work/SKILL.md) |
+| 写对外正文、检查格式、配图策略 | [c456-sync](c456-sync/SKILL.md) — 对外正文格式规范与配图策略 |
+| 写信号/产品对比/渠道文章 | [c456-write](c456-write/SKILL.md) — 内容写作方法论 |
+| 发布上线、净稿、回填元数据、SEO 分发 | [c456-publish](c456-publish/SKILL.md) — 净稿发布与发布后分发 |
+| 转为公众号 HTML 排版发布 | [c456-wechat-publish](c456-wechat-publish/SKILL.md) — 生成可粘贴的公众号 HTML |
+| [c456-video](c456-video/SKILL.md) | **内容生产** — 讲解型短视频：教学主线、固定机位、3:4 画幅，HyperFrames 渲染 MP4 |
+| [c456-wechat-layout](c456-wechat-layout/SKILL.md) | **内容生产** — 公众号图文排版：标题层级、重点分级、深色模式与按段落配图 |
+| [c456-wechat-cover](c456-wechat-cover/SKILL.md) | **内容生产** — 公众号封面：2.35:1，风格库 presets/ 保持栏目视觉统一 |
+| [c456-gif](c456-gif/SKILL.md) | **内容生产** — GIF 动图：视频转 GIF（≤300 帧）或手写 SVG 小动图 |
+| 把 llm-wiki 内容发布到 C456 或拉回本地 | [c456-llm-wiki](c456-llm-wiki/SKILL.md) — wiki 与 c456.com 双向同步 |
+| intake、assets、搜索、截图、CDP、API 操作 | [c456-cli](c456-cli/SKILL.md) — C456 CLI 命令操作 |
 
 ## 技能列表
 
@@ -29,24 +28,18 @@ C456 系列技能库。安装与更新统一使用 **[Vercel `npx skills`](https
 
 | 名称 | 说明 |
 |------|------|
-| [llm-wiki](llm-wiki/SKILL.md) | 卡帕西 LLM Wiki / knowledge base — 互联 Markdown 知识摄取、搜索、查询与维护 |
-| [llm-wiki-domains](llm-wiki-domains/SKILL.md) | 多领域 LLM Wiki / meta-wiki — 多主题隔离知识库、跨领域路由与根层导航 |
-| [book-extract](book-extract/SKILL.md) | 书籍素材提取 — PDF、扫描件、拍照书页、OCR → `raw/books/`（MinerU 或视觉） |
-| [llm-wiki-book](llm-wiki-book/SKILL.md) | 书籍知识编译 — `raw/books/` → 连续内容窗口理解、案例/故事/概念提取、交叉链接维护 |
-| [tmux-cursor-agent](tmux-cursor-agent/SKILL.md) | Cursor Agent over tmux — 状态检测、四步消息协议、取消执行、监控 daemon |
-| [tmux-pane-workspace](tmux-pane-workspace/SKILL.md) | Tmux pane workspace — pane 聚焦缩放、多 pane 布局、圆桌会议、职业角色来源与会议日志 |
-| [tmux-opencode-agent](tmux-opencode-agent/SKILL.md) | OpenCode Agent over tmux — 可见 TUI 编排、SSE 终态判定、权限/提问面板处置、常驻监控探针 |
-| [cursor-hook-monitor](cursor-hook-monitor/SKILL.md) | Cursor Agent hook 监控 — 精准判轮次结束，区分「没检测到 / 已检测未送达」，支持 per-match 与退出投递、事件回读兜底、会话接管和时间线复盘 |
-| [doc-driven-multi-agent](doc-driven-multi-agent/SKILL.md) | 文档驱动多代理协作 — 角色 SOP、handoff 三要素、G0-G4 门禁、越界拒绝 |
-| [camofox-scraping](camofox-scraping/SKILL.md) | 通用浏览器 — 打开、访问、阅读、交互、调试或采集公开/动态网页，支持有头窗口登录与人工操作、无头浏览、批量抓取及 Cloudflare/反爬/登录墙 |
-| [product-niche-discovery](product-niche-discovery/SKILL.md) | 产品赛道发现 — 52 渠道找赛道、挖痛点、抓竞品/差评/定价原始材料 |
-| [ceo-product-argumentation](ceo-product-argumentation/SKILL.md) | 产品方向正反论证 — 8 套方法论框架对新产品方向做结构化可行性判断，输出 GO/NO-GO 和验证节奏 |
-| [short-viral-content](short-viral-content/SKILL.md) | 短视频爆款内容 — 小红书、抖音、视频号标题、关键词、描述与话题标签 |
-| [c456-team-work](c456-team-work/SKILL.md) | 辉常团队工作流 — 多角色 AI Agent 团队入口、职业角色选择、handoff/relay、通知与开发闭环 |
-| [llm-wiki-versioned](llm-wiki-versioned/SKILL.md) | LLM Wiki 版本化 — `.versioned/` 快照、旧结论回溯、版本对比、provenance |
-| [cli-doc-landing](cli-doc-landing/SKILL.md) | CLI 文档介绍页生成器 — 从结构化数据生成单文件 HTML 页面（Hero/安装/特性/工作流/FAQ/CTA），结构源自 yixiaoer.cn/cli |
-| [c456-software-dev-sop](c456-software-dev-sop/SKILL.md) | 软件开发 SOP — 需求、调研、兼容性评估、编码、测试、文档同步与验收 |
-| [c456-ruby-llm](c456-ruby-llm/SKILL.md) | RubyLLM 场景技能 — Chat/Tools/Agents/Workflow、流式 SSE、Schema、多模态、Rails acts_as_chat、测试 stub（含 c456-aio 实践） |
+| [llm-wiki](llm-wiki/SKILL.md) | LLM Wiki 知识库 — 互联 Markdown 摄取资料、建立页面、搜索查询与维护 |
+| [llm-wiki-domains](llm-wiki-domains/SKILL.md) | 多领域 LLM Wiki — 多主题隔离知识库、根层导航与跨领域路由 |
+| [book-extract](book-extract/SKILL.md) | 书籍素材提取 — PDF、扫描件或拍照书页提取为可入库的 Markdown 与图片 |
+| [llm-wiki-book](llm-wiki-book/SKILL.md) | 书籍知识编译 — 把已提取书页消化成概念、案例与论证链 |
+| [camofox-scraping](camofox-scraping/SKILL.md) | 真实浏览器抓取 — CamoFox 打开、交互、调试与采集网页，支持登录态与 Cloudflare |
+| [product-niche-discovery](product-niche-discovery/SKILL.md) | 产品赛道发现 — 多渠道采集竞品、差评、定价与需求信号 |
+| [ceo-product-argumentation](ceo-product-argumentation/SKILL.md) | 产品方向正反论证 — 多框架结构化判断可行性，输出 GO/NO-GO 与验证节奏 |
+| [short-viral-content](short-viral-content/SKILL.md) | 短视频爆款内容 — 小红书/抖音/视频号标题、关键词、描述与话题标签 |
+| [llm-wiki-versioned](llm-wiki-versioned/SKILL.md) | LLM Wiki 版本历史 — 更新前快照、旧版本查询、版本对比与恢复 |
+| [cli-doc-landing](cli-doc-landing/SKILL.md) | CLI 文档介绍页 — 生成单文件 HTML 产品页（安装/特性/工作流/FAQ） |
+| [c456-software-dev-sop](c456-software-dev-sop/SKILL.md) | 软件开发 SOP — 需求理解、兼容性评估、编码、测试与文档同步 |
+| [c456-ruby-llm](c456-ruby-llm/SKILL.md) | RubyLLM 指南 — Rails 中的对话、工具调用、Agent/Workflow、流式输出与测试 |
 
 ### 🏢 C456 通用技能
 
@@ -54,16 +47,16 @@ C456 系列技能库。安装与更新统一使用 **[Vercel `npx skills`](https
 
 | 名称 | 说明 |
 |------|------|
-| [using-c456](using-c456/SKILL.md) | C456 技能路由入口 — `/using-c456` 显式触发，自动识别工作场景并路由到对应技能 |
-| [c456-cli](c456-cli/SKILL.md) | **基础能力** — C456 CLI / c456.com 操作：intake、CDP、截图、assets、搜索、API 工作流与 Agent 规则 |
-| [c456-sync](c456-sync/SKILL.md) | **数据同步** — c456-sync/ 对外正文规范（格式、禁止项）与配图策略（截图 vs Unsplash） |
-| [c456-write](c456-write/SKILL.md) | **数据同步** — 内容写作方法论：信号研究员、产品对比、产品/渠道五段式文章 |
-| [c456-curation-philosophy](c456-curation-philosophy/SKILL.md) | **资讯策展** — 四轨策展方法论（AI 大事 / 开源与新产品 / GEO 实操 / 素材储备）、信号+工具→打法三段论、每日简报采集管线与失败恢复 |
-| [c456-llm-wiki](c456-llm-wiki/SKILL.md) | **数据同步** — C456 LLM Wiki 扩展：wiki ↔ c456-sync 双向同步、引用型镜像、版本绑定 |
-| [c456-publish](c456-publish/SKILL.md) | **数据发布** — 从 c456-sync 到 C456 线上发布：净稿、CLI 发布、回填元数据、SEO 分发 |
-| [c456-wechat-publish](c456-wechat-publish/SKILL.md) | **公众号发布** — 将 C456 内容转为 WeChat 兼容 HTML（inline style、全 section、暖橙配色、横向对比表），一键复制到公众号后台 |
-| [c456-rails-startup](c456-rails-startup/SKILL.md) | Rails startup — Rails + Inertia + React + shadcn/ui 从零脚手架与 hello-world 验证 |
-| [c456-skills-repo](c456-skills-repo/SKILL.md) | 元技能 — c456-com/skills 仓库维护（README 分类、submodule、registry 注册、Logo） |
+| [using-c456](using-c456/SKILL.md) | C456 平台技能入口 — `/using-c456` 显式触发，列出全量技能目录，缺失技能按需从 GitHub 安装 |
+| [c456-cli](c456-cli/SKILL.md) | **基础能力** — C456 CLI 操作：收录内容、管理素材、搜索与截图等命令 |
+| [c456-sync](c456-sync/SKILL.md) | **数据同步** — 对外正文规范与自检、配图策略（截图 vs 概念图） |
+| [c456-write](c456-write/SKILL.md) | **数据同步** — 内容写作方法论：信号、产品对比、工具/渠道介绍与每日策展 |
+| [c456-curation-philosophy](c456-curation-philosophy/SKILL.md) | **资讯策展** — 四轨筛选、选稿标准与每日简报管线 |
+| [c456-llm-wiki](c456-llm-wiki/SKILL.md) | **数据同步** — wiki 与 c456.com 发布、引用型镜像、版本绑定与拉回 |
+| [c456-publish](c456-publish/SKILL.md) | **数据发布** — 净稿发布、元数据回填与发布后 SEO 分发 |
+| [c456-wechat-publish](c456-wechat-publish/SKILL.md) | **公众号发布** — 把 C456 内容转成可粘贴的公众号 inline-style HTML |
+| [c456-rails-startup](c456-rails-startup/SKILL.md) | Rails 全栈脚手架 — Rails + Inertia + React + shadcn/ui + Tailwind v4 |
+| [c456-skills-repo](c456-skills-repo/SKILL.md) | 技能仓库维护 — README 分类、submodule、registry 登记与 Logo |
 
 ### 📦 第三方技能
 

@@ -84,7 +84,7 @@ Tool vs Workflow 内嵌：Agent 需自主决定「何时搜」→ Tool；固定�
 
 ## c456 P1 边界
 
-c456-app P1：**不做**知识库向量检索/Agent 执行 — 仅 CRUD。本场景供 M2+ 或 c456-aio 参考。
+c456-app P1：**不做**知识库向量检索/Agent 执行 — 仅 CRUD。本场景供 M2+ 参考。
 
 ## 反模式
 
